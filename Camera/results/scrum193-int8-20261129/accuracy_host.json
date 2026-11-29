@@ -1,0 +1,28 @@
+{
+ "reference": "models/yolov8n-pose.onnx",
+ "frames": 200,
+ "reference_ms_mean_host": 59.35933709144592,
+ "note": "frames not used for calibration; errors are INT8 vs FP32 on the same frame, lower-body keypoints the FP32 model saw at >=0.5 confidence; timing is the host CPU, not the board",
+ "models": {
+  "models/yolov8n-pose-int8-head_fp32.onnx": {
+   "bytes": 3866490,
+   "frames": 200,
+   "person_detection_agreement": 0.99,
+   "lower_kp_err_px_mean": 8.081147476608454,
+   "lower_kp_err_px_p95": 16.667861938476562,
+   "lower_kp_err_px_max": 150.82470703125,
+   "person_conf_abs_diff_mean": 0.008024315879895137,
+   "ms_mean_host": 26.5146541595459
+  },
+  "models/yolov8n-pose-int8-wholehead_fp32.onnx": {
+   "bytes": 6880772,
+   "frames": 200,
+   "person_detection_agreement": 0.99,
+   "lower_kp_err_px_mean": 3.772923056322795,
+   "lower_kp_err_px_p95": 12.18951416015625,
+   "lower_kp_err_px_max": 140.01231384277344,
+   "person_conf_abs_diff_mean": 0.005778641196397634,
+   "ms_mean_host": 43.468183279037476
+  }
+ }
+}

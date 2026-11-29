@@ -515,6 +515,21 @@ int main(int argc, char* argv[]) {
 
     cv::Mat frame;
     auto t0 = std::chrono::steady_clock::now();
+    // SCRUM-192: gait_data.csv ts_ms counts from t0. Record where t0 sits on the board's
+    // monotonic clock (CLOCK_MONOTONIC = steady_clock on Linux, the clock the BLE receiver
+    // also stamps packets with) so the camera log can be joined with IMU/plantar data
+    // without changing the frozen I4 columns.
+    {
+        std::ofstream clock_json("gait_data.clock.json");
+        const auto mono_ms = std::chrono::duration<double, std::milli>(
+                                 t0.time_since_epoch()).count();
+        const auto wall_ms = std::chrono::duration<double, std::milli>(
+                                 std::chrono::system_clock::now().time_since_epoch()).count();
+        clock_json << std::fixed << std::setprecision(3)
+                   << "{\"schema\":\"gait-data-clock.v1\",\"t0_monotonic_ms\":" << mono_ms
+                   << ",\"t0_unix_ms\":" << wall_ms
+                   << ",\"note\":\"board monotonic time of a row = t0_monotonic_ms + ts_ms\"}\n";
+    }
 
     // Calibration state
     bool  calibrated      = false;
