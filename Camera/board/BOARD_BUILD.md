@@ -1,5 +1,7 @@
 # Building and running the camera app natively on the FRDM-i.MX95
 
+Connecting to the board (cables, serial console, Wi-Fi, ssh): see `CONNECT_AND_CONTROL.md`.
+
 Closes the open items of `PORTING.md` (SCRUM-176): the app now builds **on the board** against
 the image's own OpenCV 4.12.0 and ONNX Runtime 1.23.2; no Yocto SDK or image rebuild is needed.
 
