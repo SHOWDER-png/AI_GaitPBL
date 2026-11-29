@@ -47,17 +47,15 @@ On a Linux PC (x86_64) the tests run natively: `Camera/scripts/fetch_onnxruntime
 
 Evidence: `results/scrum176-port-prep-20261117/verification.txt`.
 
-## Open items (need the board or the NXP SDK)
+## Open items: status 29 Nov 2026
 
-1. **OpenCV for the target is the blocker for a full cross link.** The board image has OpenCV
-   4.12 for Python only, no C++ headers or `opencv4.pc` (SCRUM-191). Either add
-   `opencv-dev` + `gstreamer1.0-dev` to the Yocto image and install the matching SDK
-   (`bitbake <image> -c populate_sdk`), or build natively on the board after installing those
-   packages. `posture_detection` and `camera_capture` could not be linked for aarch64 here.
-2. **Not run on the board yet**: `deploy.sh` against the real board, `run_posture.sh`, and
-   inference speed on the Cortex-A55. Report on-board numbers separately from the macOS baseline.
-3. **ONNX Runtime version**: the board build is pinned to 1.19.0 (as before); the Mac results used
-   1.28.0 (`Integration/INTERFACE_CONTRACTS.md`, "Version mismatch to resolve"). Both run the same
-   model; pick one before the NPU / quantization work (SCRUM-193/194) and update the pin.
-4. The README's model download link (`ultralytics/assets` v8.2.0 `yolov8n-pose.onnx`) returns
-   404. The model is already committed at `Camera/models/yolov8n-pose.onnx` (13,447,319 bytes).
+1. **OpenCV for the target: solved without the SDK.** The app now builds natively on the board
+   against the image's own `libopencv_*.so.412` with a 1 MB header kit; see `BOARD_BUILD.md`.
+   The cross build above still needs a sysroot with OpenCV dev files.
+2. **Run on the board: done** for the build, unit tests and camera; see `BOARD_BUILD.md` and the
+   results of `board/camera_pipeline_test.sh` / `board/npu_benchmark.py`.
+3. **ONNX Runtime version: decided, 1.23.2** (the board image's own library, which also has the
+   Neutron NPU provider). Headers are newer; `-DGAIT_ORT_API_VERSION=23` pins the API level.
+   `scripts/fetch_onnxruntime.sh` (1.19.0) is only needed for the cross build or an x86 host.
+4. The README's model download link still returns 404; the model is committed at
+   `Camera/models/yolov8n-pose.onnx` (13,447,319 bytes).
