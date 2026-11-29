@@ -10,7 +10,8 @@
 set -u
 cd "$(dirname "$0")/.." || exit 1
 export LIBCAMERA_PIPELINES_MATCH_LIST=nxp/neo
-MODEL=${MODEL:-models/yolov8n-pose.onnx}
+# FP32 is too slow on the A55 CPU (every frame would be STALE); use the INT8 model.
+MODEL=${MODEL:-models/yolov8n-pose-int8-head_fp32.onnx}
 OUT=results/live-walk-$(date -u +%Y%m%dT%H%M%SZ); mkdir -p "$OUT"
 [ "$(date +%Y)" -ge 2026 ] || echo "WARNING: board clock looks wrong ($(date)); timestamps in the log will be off"
 say() { printf '\n>>> %s\n' "$1"; }

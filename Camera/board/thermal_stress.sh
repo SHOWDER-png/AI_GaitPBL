@@ -2,10 +2,10 @@
 # SCRUM-248: sustained-load thermal test on the FRDM-i.MX95.
 # Runs pose inference continuously (posture_detection --video on a looped clip, or the camera)
 # for DURATION seconds and logs every thermal zone, CPU frequency and inference speed every 5 s.
-#   board/thermal_stress.sh [DURATION_S=600] [MODEL=models/yolov8n-pose.onnx] [SOURCE=camera|FILE]
+#   board/thermal_stress.sh [DURATION_S=600] [MODEL=models/yolov8n-pose-int8-head_fp32.onnx] [SOURCE=camera|FILE]
 # Output: results/thermal-<date>/thermal.csv, app.log, summary.txt
 set -u
-DUR=${1:-600}; MODEL=${2:-models/yolov8n-pose.onnx}; SRC=${3:-camera}
+DUR=${1:-600}; MODEL=${2:-models/yolov8n-pose-int8-head_fp32.onnx}; SRC=${3:-camera}
 cd "$(dirname "$0")/.." || exit 1
 OUT=results/thermal-$(date -u +%Y%m%dT%H%M%SZ); mkdir -p "$OUT"
 export LIBCAMERA_PIPELINES_MATCH_LIST=nxp/neo

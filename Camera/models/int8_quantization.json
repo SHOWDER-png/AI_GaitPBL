@@ -109,12 +109,12 @@
  ],
  "calibration_method": "minmax",
  "variants": {
-  "wholehead_fp32": {
-   "path": "models/yolov8n-pose-int8-wholehead_fp32.onnx",
-   "bytes": 6880772,
-   "sha256": "51cfa4372304787588fd3e59d4bb39f347b022890934421e8b20ca39203a8fb4",
-   "fp32_nodes": 100,
-   "seconds": 11.7
+  "head_fp32": {
+   "path": "models/yolov8n-pose-int8-head_fp32.onnx",
+   "bytes": 3866490,
+   "sha256": "cc4d62e480e0bbc5b76859e3aa58504b5cd3130da548696a7a6e4e6b70af6d29",
+   "fp32_nodes": 37,
+   "seconds": 8.5
   }
  }
 }

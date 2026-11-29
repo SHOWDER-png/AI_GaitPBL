@@ -40,20 +40,34 @@ Connect the monitor to HDMI, start Weston (`systemctl start weston`), run
 `./build/posture_detection` without `--headless`. The 5 Nov note said the 7" screen had an empty
 EDID; the board now reports a connected display, but nobody has looked at it.
 
-## 4. eIQ Toolkit (needs an NXP account) - SCRUM-244
+## 4. Let the NPU load its firmware (board setting, needs your OK, reboot) - SCRUM-194
 
-The board side is ready (ONNX Runtime with the Neutron provider, TFLite Neutron delegate). The host
-eIQ Toolkit (Neutron converter, model tool) is a download behind an NXP login: install it on the
-Mac or a Linux PC. Only needed if the ONNX Runtime Neutron path is not enough (see the NPU
-benchmark results) or for the TFLite path.
+`dmesg` shows the Neutron NPU driver asking for a 2 GB contiguous (CMA) buffer while the image
+reserves 960 MB, so its firmware never loads (`cma: alloc failed, req-size: 524288 pages`,
+`IOCTL_FIRMWARE_LOAD: Invalid buf`). The board has 7.6 GB RAM, so a larger CMA is affordable:
+1. In U-Boot (serial console, press a key during boot) run `printenv` and find the variable that
+   builds the kernel command line (today: `console=ttyLP0,115200 earlycon root=/dev/mmcblk0p2 rootwait rw`).
+2. Append `cma=2560M` to it, `saveenv`, `boot`.
+3. Check: `grep CmaTotal /proc/meminfo` shows about 2.6 GB, and
+   `python3 board/npu_benchmark.py --models models/yolov8n-pose-int8-head_fp32.onnx --providers npu`
+   no longer prints `NEUTRON_IOCTL_BUFFER_CREATE failed`.
+This changes how the board boots, so it was not done automatically.
 
-## 5. Bluetooth controller - before SCRUM-190/245 (BLE central, Plyfah)
+## 5. eIQ Toolkit (needs an NXP account) - SCRUM-244
+
+The board side is ready (ONNX Runtime with the Neutron provider, TFLite Neutron delegate), but
+ONNX Runtime's Neutron provider only runs `NeutronGraph` nodes, which only NXP's eIQ Neutron
+converter produces. Install the eIQ Toolkit (download behind an NXP login) on the Mac or a Linux
+PC and convert `models/yolov8n-pose-int8-head_fp32.onnx` for i.MX 95. Until then INT8 runs on the
+CPU: 164 ms per frame, about 5 fps end to end.
+
+## 6. Bluetooth controller - before SCRUM-190/245 (BLE central, Plyfah)
 
 `bluetoothctl list` shows no controller: the IW612 Bluetooth part is not brought up in this
 image. Follow the NXP guide for loading the IW612 BT firmware (`hciattach`/`btnxpuart`). The
 receiver (`edge_receiver/`) is ready to take packets from whatever BLE central is written.
 
-## 6. Jira and Git (10 min)
+## 7. Jira and Git (10 min)
 
 - Push the branch `camera-imx-board` (bundle in `~/AI_Gait_board_work/`) and open one PR to main.
   It includes the SCRUM-176 port-prep commit that PR #26 never delivered to main.

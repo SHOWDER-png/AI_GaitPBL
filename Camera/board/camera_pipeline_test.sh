@@ -7,6 +7,7 @@
 #   6 recorded clip replays through --video with the same quality counts twice (deterministic)
 set -u
 SECONDS_RUN=${SECONDS_RUN:-20}; MIN_FPS=${MIN_FPS:-5}
+export GAIT_MODEL=${GAIT_MODEL:-models/yolov8n-pose-int8-head_fp32.onnx}
 cd "$(dirname "$0")/.." || exit 1
 export LIBCAMERA_PIPELINES_MATCH_LIST=nxp/neo
 OUT=results/camera-pipeline-$(date -u +%Y%m%dT%H%M%SZ); mkdir -p "$OUT"
