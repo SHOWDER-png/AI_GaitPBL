@@ -1,0 +1,12 @@
+{
+ "imu.lost_by_seq": 3,
+ "plantar.lost_by_seq": 1,
+ "reason_recheck_mismatches": [],
+ "rejected_by_reason.bad_length": 1,
+ "rejected_by_reason.crc_mismatch": 1,
+ "rejected_by_reason.duplicate_seq": 1,
+ "rejected_by_reason.out_of_order": 1,
+ "rejected_by_reason.time_went_backwards": 1,
+ "rejected_by_reason.value_out_of_range": 2,
+ "rejected_total": 7
+}

@@ -1,0 +1,102 @@
+{
+ "version": "alert-rules.v1-draft",
+ "note": "Thresholds are engineering placeholders from published healthy-adult ranges, NOT clinically validated. A clinician must review them before any feedback is shown to a patient.",
+ "parameters": {
+  "min_prominence_deg": 15.0,
+  "min_stride_s": 0.6,
+  "max_stride_s": 2.5
+ },
+ "rules": [
+  {
+   "code": "LOW_USABLE_DATA",
+   "metric": "gait.usable_fraction",
+   "op": "<",
+   "threshold": 0.6,
+   "severity": "warning",
+   "message": "Less than 60% of frames show both legs clearly; results are unreliable. Check camera placement and lighting.",
+   "data_quality_gate": true
+  },
+  {
+   "code": "NO_STRIDES",
+   "metric": "gait.cadence_steps_per_min",
+   "when_missing": "warning",
+   "op": "<",
+   "threshold": 0,
+   "message_missing": "No complete stride was detected; walk at least 4 strides in view of the camera.",
+   "severity": "warning",
+   "message": ""
+  },
+  {
+   "code": "CADENCE_LOW",
+   "metric": "gait.cadence_steps_per_min",
+   "op": "<",
+   "threshold": 80.0,
+   "severity": "info",
+   "message": "Cadence below 80 steps/min (healthy adults about 100-120).",
+   "needs_usable_data": true
+  },
+  {
+   "code": "CADENCE_HIGH",
+   "metric": "gait.cadence_steps_per_min",
+   "op": ">",
+   "threshold": 140.0,
+   "severity": "info",
+   "message": "Cadence above 140 steps/min.",
+   "needs_usable_data": true
+  },
+  {
+   "code": "STRIDE_ASYMMETRY",
+   "metric": "gait.stride_time_asymmetry_pct",
+   "op": ">",
+   "threshold": 10.0,
+   "severity": "warning",
+   "message": "Left and right stride times differ by more than 10%.",
+   "needs_usable_data": true
+  },
+  {
+   "code": "KNEE_ROM_ASYMMETRY",
+   "metric": "gait.knee_rom_asymmetry_pct",
+   "op": ">",
+   "threshold": 20.0,
+   "severity": "warning",
+   "needs_usable_data": true,
+   "message": "Left and right knees bend by amounts that differ by more than 20%."
+  },
+  {
+   "code": "LOW_KNEE_ROM_LEFT",
+   "metric": "legs.left.knee_rom_deg",
+   "op": "<",
+   "threshold": 40.0,
+   "severity": "warning",
+   "message": "Left knee bends less than 40 degrees while walking (typical about 60).",
+   "needs_usable_data": true
+  },
+  {
+   "code": "LOW_KNEE_ROM_RIGHT",
+   "metric": "legs.right.knee_rom_deg",
+   "op": "<",
+   "threshold": 40.0,
+   "severity": "warning",
+   "message": "Right knee bends less than 40 degrees while walking (typical about 60).",
+   "needs_usable_data": true
+  },
+  {
+   "code": "STRIDE_VARIABILITY_LEFT",
+   "metric": "legs.left.stride_time_s.cv_pct",
+   "op": ">",
+   "threshold": 8.0,
+   "severity": "info",
+   "message": "Left stride time varies more than 8% between strides.",
+   "needs_usable_data": true
+  },
+  {
+   "code": "STRIDE_VARIABILITY_RIGHT",
+   "metric": "legs.right.stride_time_s.cv_pct",
+   "op": ">",
+   "threshold": 8.0,
+   "severity": "info",
+   "message": "Right stride time varies more than 8% between strides.",
+   "needs_usable_data": true
+  }
+ ]
+}

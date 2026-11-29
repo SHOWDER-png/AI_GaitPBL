@@ -1,0 +1,9 @@
+Gait session summary (analysis-result.v1, rules alert-rules.v1-draft)
+Frames: 600 over 20.0 s; usable: 100.0%
+Cadence: n/a steps/min
+Stride time: left n/a s (n=0), right n/a s (n=0); difference n/a
+Knee range of motion: left n/a deg, right n/a deg
+Swing share (estimate from knee flexion): left n/a, right n/a
+Knee range-of-motion difference: n/a
+Alerts:
+  [WARNING] NO_STRIDES: No complete stride was detected; walk at least 4 strides in view of the camera.

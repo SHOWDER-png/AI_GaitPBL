@@ -1,0 +1,6 @@
+{
+ "imu.lost_by_seq": 0,
+ "plantar.lost_by_seq": 0,
+ "reason_recheck_mismatches": [],
+ "rejected_total": 0
+}

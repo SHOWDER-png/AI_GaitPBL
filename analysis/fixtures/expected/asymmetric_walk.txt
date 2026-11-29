@@ -1,0 +1,10 @@
+Gait session summary (analysis-result.v1, rules alert-rules.v1-draft)
+Frames: 600 over 20.0 s; usable: 100.0%
+Cadence: 109.1 steps/min
+Stride time: left 1.1 s (n=17), right 1.1 s (n=17); difference 0.0%
+Knee range of motion: left 55.3 deg, right 27.9 deg
+Swing share (estimate from knee flexion): left 21.9%, right 22.1%
+Knee range-of-motion difference: 66.0%
+Alerts:
+  [WARNING] KNEE_ROM_ASYMMETRY: Left and right knees bend by amounts that differ by more than 20%.
+  [WARNING] LOW_KNEE_ROM_RIGHT: Right knee bends less than 40 degrees while walking (typical about 60).
