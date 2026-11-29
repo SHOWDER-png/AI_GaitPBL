@@ -21,6 +21,14 @@ def login():
         s.write(b"root\n"); o=rd(3)
         if "assword" in o: sys.exit("password required")
     s.write(b"stty -echo; export PS1='# ' TERM=dumb\n"); rd(0.8); s.reset_input_buffer()
+    import atexit
+    atexit.register(restore)
+def restore():
+    """Give the console back as a person expects it (echo on, normal prompt)."""
+    try:
+        s.write(b"stty echo; export PS1='\\u@\\h:\\w\\$ '\n"); time.sleep(0.3)
+    except Exception:
+        pass
 def run(cmd,timeout=60):
     tag="__E%06d__"%random.randint(0,999999)
     s.reset_input_buffer(); s.write((cmd+"\necho "+tag+"$?\n").encode())

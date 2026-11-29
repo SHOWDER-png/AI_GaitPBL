@@ -3,19 +3,10 @@
 Everything else is built, installed under `/root/gait` on the board and tested. These steps need
 hands, eyes or an account. Do them in this order; each says what it unblocks.
 
-## 1. Give the board a network (5 min) - unblocks fast copying, NTP, model downloads
+## 1. Give the board a network - DONE 29 Nov (phone hotspot, auto-connect at boot)
 
-Either plug an **Ethernet cable** from the board's RJ45 to the router/switch the Mac is on, or join
-**Wi-Fi** on the board (you type the password; nobody else should):
-
-```
-# on the board (serial console: screen /dev/cu.usbmodem01234567891 115200)
-ip link set eth0 up && udhcpc -i eth0          # cable
-# or Wi-Fi: connmanctl / wpa_supplicant per the NXP i.MX Linux User's Guide (interface mlan0)
-ip -br addr                                    # note the IP
-timedatectl set-ntp true                       # keep the clock right
-```
-Then from the Mac: `ssh root@<ip>` works and `scripts/deploy.sh` / scp replace the serial copy.
+Joined over Wi-Fi with `board/wifi_join.py`; it reconnects at every boot. How to connect, find
+the IP, ssh/scp and recover: `board/CONNECT_AND_CONTROL.md` (Thai, step by step).
 
 ## 2. Live walking test (5 min, one person) - closes SCRUM-380, SCRUM-32, live part of SCRUM-201, first real session for SCRUM-213
 
@@ -34,7 +25,7 @@ Copy `results/live-walk-*/` back (scp, or `board/imx_serial.py pull`) and attach
 If the gate is too strict/loose on real footage, replay the recording with other thresholds
 instead of walking again: `./build/posture_detection --headless --video results/live-walk-*/walk.avi`.
 
-## 3. Look at the screen (2 min) - display check
+## 3. Look at the screen - DONE 29 Nov (HDMI shows the Weston desktop and a test pattern)
 
 Connect the monitor to HDMI, start Weston (`systemctl start weston`), run
 `./build/posture_detection` without `--headless`. The 5 Nov note said the 7" screen had an empty
