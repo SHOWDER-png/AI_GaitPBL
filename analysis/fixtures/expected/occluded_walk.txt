@@ -1,0 +1,9 @@
+Gait session summary (analysis-result.v1, rules alert-rules.v1-draft)
+Frames: 600 over 20.0 s; usable: 48.7%
+Cadence: 109.0 steps/min
+Stride time: left 1.1 s (n=17), right 1.1 s (n=12); difference 0.2%
+Knee range of motion: left 47.8 deg, right 49.3 deg
+Swing share (estimate from knee flexion): left 24.1%, right 29.4%
+Knee range-of-motion difference: 3.1%
+Alerts:
+  [WARNING] LOW_USABLE_DATA: Less than 60% of frames show both legs clearly; results are unreliable. Check camera placement and lighting.

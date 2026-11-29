@@ -5,6 +5,7 @@
 //
 // Exit code 0 only if the no_person fixture is NO_PERSON, every person fixture is not
 // NO_PERSON, and every late (+800 ms) result is STALE_DATA.
+#include <cstdlib>
 #include <chrono>
 #include <fstream>
 #include <iostream>
@@ -19,7 +20,10 @@
 
 int main(int argc, char* argv[]) {
     const std::string manifest = argc > 1 ? argv[1] : "fixtures/manifest.csv";
-    const std::string model = argc > 2 ? argv[2] : "models/yolov8n-pose.onnx";
+    // GAIT_MODEL selects e.g. the INT8 model on the board, where FP32 on the CPU is too slow
+    // for the 500 ms freshness rule (about 0.5-1.1 s per frame).
+    const char* model_env = std::getenv("GAIT_MODEL");
+    const std::string model = argc > 2 ? argv[2] : (model_env ? model_env : "models/yolov8n-pose.onnx");
 
     std::ifstream input(manifest);
     if (!input) {

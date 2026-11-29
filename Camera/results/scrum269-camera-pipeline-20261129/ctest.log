@@ -1,0 +1,19 @@
+Test project /root/gait/Camera/build
+    Start 1: offline_validation_tests
+1/7 Test #1: offline_validation_tests .........   Passed    0.22 sec
+    Start 2: frame_quality_tests
+2/7 Test #2: frame_quality_tests ..............   Passed    0.01 sec
+    Start 3: frame_quality_replay
+3/7 Test #3: frame_quality_replay .............   Passed    2.11 sec
+    Start 4: occlusion_fallback_tests
+4/7 Test #4: occlusion_fallback_tests .........   Passed    0.01 sec
+    Start 5: occlusion_replay
+5/7 Test #5: occlusion_replay .................   Passed    3.45 sec
+    Start 6: keypoint_jump_tests
+6/7 Test #6: keypoint_jump_tests ..............   Passed    0.01 sec
+    Start 7: board_camera_tests
+7/7 Test #7: board_camera_tests ...............   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 7
+
+Total Test time (real) =   5.84 sec

@@ -1,0 +1,280 @@
+[0;93m2026-11-29 09:40:43.835214577 [W:onnxruntime:PoseDetector, device_discovery.cc:164 DiscoverDevicesForPlatform] GPU device discovery failed: device_discovery.cc:89 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+[PoseDetector] Loaded: models/yolov8n-pose-int8-head_fp32.onnx
+[2:18:24.153100082] [24160] [1;32m INFO [1;37mCamera [1;34mcamera_manager.cpp:340 [0mlibcamera v0.0.0+6489-lf-6.18.2-1.0.0
+[2:18:24.274837374] [24176] [1;32m INFO [1;37mIPAProxy [1;34mipa_proxy.cpp:180 [0mUsing tuning file /usr/share/libcamera/ipa/nxp/neo/os08a20.yaml
+[2:18:24.275039749] [24176] [1;32m INFO [1;37mNxpNeoIPA [1;34mneo_ipa.cpp:146 [0;32mnxpneo: [0mIPANxpNeo NXPNEO_IPA_v0.0.0+6489-lf-6.18.2-1.0.0
+[2:18:24.276289999] [24176] [1;32m INFO [1;37mCamera [1;34mcamera_manager.cpp:223 [0mAdding camera '/base/soc/bus@42000000/i2c@42540000/os08a20_mipi@36' for pipeline handler nxp/neo
+[2:18:24.279904999] [24177] [1;32m INFO [1;37mCamera [1;34mcamera.cpp:1215 [0mconfiguring streams: (0) 1920x1080-YUYV/sYCC
+[ WARN:0@1.090] global cap_gstreamer.cpp:1754 open OpenCV | GStreamer warning: unable to query duration of stream
+[ WARN:0@1.091] global cap_gstreamer.cpp:1777 open OpenCV | GStreamer warning: Cannot query video position: status=0, value=-1, duration=-1
+Camera opened
+Controls:
+  [Q] Quit and save
+  [C] Recalibrate
+  [A] Log Test A (Standing straight)
+  [B] Log Test B (Semi-squat)
+  [E] Log Test C (Deep squat)
+  [D] Log Test D (One leg raised)
+  [R] Print validation report
+>> Stand straight and wait for calibration...
+>> [quality] OK -> NO_PERSON | no person detected
+>> Frame quality summary (after calibration): OK=0 NO_PERSON=308 LOW_CONFIDENCE=0 STALE_DATA=0 INVALID_DATA=0
+>> Occlusion summary (after calibration): FULL=0 PARTIAL=0 CAMERA_DEGRADED=308
+>> Keypoint jump check: 0 suspect leg-frames
+>> Performance: frames=308 loop_fps=5.13305 infer_ms mean=193.328 p50=192.965 p95=196.17
+>> Stats: results/thermal-20261129T094043Z/stats_0.json
+>> Session ended.
+>> Data: gait_data.csv
+>> Validation: validation_report.txt
+[0;93m2026-11-29 09:41:45.269102232 [W:onnxruntime:PoseDetector, device_discovery.cc:164 DiscoverDevicesForPlatform] GPU device discovery failed: device_discovery.cc:89 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+[PoseDetector] Loaded: models/yolov8n-pose-int8-head_fp32.onnx
+[2:19:25.585256487] [24310] [1;32m INFO [1;37mCamera [1;34mcamera_manager.cpp:340 [0mlibcamera v0.0.0+6489-lf-6.18.2-1.0.0
+[2:19:25.703931445] [24315] [1;32m INFO [1;37mIPAProxy [1;34mipa_proxy.cpp:180 [0mUsing tuning file /usr/share/libcamera/ipa/nxp/neo/os08a20.yaml
+[2:19:25.704179362] [24315] [1;32m INFO [1;37mNxpNeoIPA [1;34mneo_ipa.cpp:146 [0;32mnxpneo: [0mIPANxpNeo NXPNEO_IPA_v0.0.0+6489-lf-6.18.2-1.0.0
+[2:19:25.705414153] [24315] [1;32m INFO [1;37mCamera [1;34mcamera_manager.cpp:223 [0mAdding camera '/base/soc/bus@42000000/i2c@42540000/os08a20_mipi@36' for pipeline handler nxp/neo
+[2:19:25.708903653] [24316] [1;32m INFO [1;37mCamera [1;34mcamera.cpp:1215 [0mconfiguring streams: (0) 1920x1080-YUYV/sYCC
+[ WARN:0@1.086] global cap_gstreamer.cpp:1754 open OpenCV | GStreamer warning: unable to query duration of stream
+[ WARN:0@1.086] global cap_gstreamer.cpp:1777 open OpenCV | GStreamer warning: Cannot query video position: status=0, value=-1, duration=-1
+Camera opened
+Controls:
+  [Q] Quit and save
+  [C] Recalibrate
+  [A] Log Test A (Standing straight)
+  [B] Log Test B (Semi-squat)
+  [E] Log Test C (Deep squat)
+  [D] Log Test D (One leg raised)
+  [R] Print validation report
+>> Stand straight and wait for calibration...
+>> [quality] OK -> NO_PERSON | no person detected
+>> Frame quality summary (after calibration): OK=0 NO_PERSON=310 LOW_CONFIDENCE=0 STALE_DATA=0 INVALID_DATA=0
+>> Occlusion summary (after calibration): FULL=0 PARTIAL=0 CAMERA_DEGRADED=310
+>> Keypoint jump check: 0 suspect leg-frames
+>> Performance: frames=310 loop_fps=5.15727 infer_ms mean=192.419 p50=192.03 p95=194.688
+>> Stats: results/thermal-20261129T094043Z/stats_1.json
+>> Session ended.
+>> Data: gait_data.csv
+>> Validation: validation_report.txt
+[0;93m2026-11-29 09:42:46.794486303 [W:onnxruntime:PoseDetector, device_discovery.cc:164 DiscoverDevicesForPlatform] GPU device discovery failed: device_discovery.cc:89 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+[PoseDetector] Loaded: models/yolov8n-pose-int8-head_fp32.onnx
+[2:20:27.117383974] [24446] [1;32m INFO [1;37mCamera [1;34mcamera_manager.cpp:340 [0mlibcamera v0.0.0+6489-lf-6.18.2-1.0.0
+[2:20:27.239788599] [24451] [1;32m INFO [1;37mIPAProxy [1;34mipa_proxy.cpp:180 [0mUsing tuning file /usr/share/libcamera/ipa/nxp/neo/os08a20.yaml
+[2:20:27.239964683] [24451] [1;32m INFO [1;37mNxpNeoIPA [1;34mneo_ipa.cpp:146 [0;32mnxpneo: [0mIPANxpNeo NXPNEO_IPA_v0.0.0+6489-lf-6.18.2-1.0.0
+[2:20:27.241098058] [24451] [1;32m INFO [1;37mCamera [1;34mcamera_manager.cpp:223 [0mAdding camera '/base/soc/bus@42000000/i2c@42540000/os08a20_mipi@36' for pipeline handler nxp/neo
+[2:20:27.244576558] [24452] [1;32m INFO [1;37mCamera [1;34mcamera.cpp:1215 [0mconfiguring streams: (0) 1920x1080-YUYV/sYCC
+[ WARN:0@1.098] global cap_gstreamer.cpp:1754 open OpenCV | GStreamer warning: unable to query duration of stream
+[ WARN:0@1.099] global cap_gstreamer.cpp:1777 open OpenCV | GStreamer warning: Cannot query video position: status=0, value=-1, duration=-1
+Camera opened
+Controls:
+  [Q] Quit and save
+  [C] Recalibrate
+  [A] Log Test A (Standing straight)
+  [B] Log Test B (Semi-squat)
+  [E] Log Test C (Deep squat)
+  [D] Log Test D (One leg raised)
+  [R] Print validation report
+>> Stand straight and wait for calibration...
+>> [quality] OK -> NO_PERSON | no person detected
+>> Frame quality summary (after calibration): OK=0 NO_PERSON=310 LOW_CONFIDENCE=0 STALE_DATA=0 INVALID_DATA=0
+>> Occlusion summary (after calibration): FULL=0 PARTIAL=0 CAMERA_DEGRADED=310
+>> Keypoint jump check: 0 suspect leg-frames
+>> Performance: frames=310 loop_fps=5.1589 infer_ms mean=192.353 p50=191.98 p95=194.709
+>> Stats: results/thermal-20261129T094043Z/stats_2.json
+>> Session ended.
+>> Data: gait_data.csv
+>> Validation: validation_report.txt
+[0;93m2026-11-29 09:43:48.334927581 [W:onnxruntime:PoseDetector, device_discovery.cc:164 DiscoverDevicesForPlatform] GPU device discovery failed: device_discovery.cc:89 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+[PoseDetector] Loaded: models/yolov8n-pose-int8-head_fp32.onnx
+[2:21:28.658963545] [24583] [1;32m INFO [1;37mCamera [1;34mcamera_manager.cpp:340 [0mlibcamera v0.0.0+6489-lf-6.18.2-1.0.0
+[2:21:28.779260420] [24588] [1;32m INFO [1;37mIPAProxy [1;34mipa_proxy.cpp:180 [0mUsing tuning file /usr/share/libcamera/ipa/nxp/neo/os08a20.yaml
+[2:21:28.779443670] [24588] [1;32m INFO [1;37mNxpNeoIPA [1;34mneo_ipa.cpp:146 [0;32mnxpneo: [0mIPANxpNeo NXPNEO_IPA_v0.0.0+6489-lf-6.18.2-1.0.0
+[2:21:28.780588504] [24588] [1;32m INFO [1;37mCamera [1;34mcamera_manager.cpp:223 [0mAdding camera '/base/soc/bus@42000000/i2c@42540000/os08a20_mipi@36' for pipeline handler nxp/neo
+[2:21:28.783887212] [24589] [1;32m INFO [1;37mCamera [1;34mcamera.cpp:1215 [0mconfiguring streams: (0) 1920x1080-YUYV/sYCC
+[ WARN:0@1.091] global cap_gstreamer.cpp:1754 open OpenCV | GStreamer warning: unable to query duration of stream
+[ WARN:0@1.091] global cap_gstreamer.cpp:1777 open OpenCV | GStreamer warning: Cannot query video position: status=0, value=-1, duration=-1
+Camera opened
+Controls:
+  [Q] Quit and save
+  [C] Recalibrate
+  [A] Log Test A (Standing straight)
+  [B] Log Test B (Semi-squat)
+  [E] Log Test C (Deep squat)
+  [D] Log Test D (One leg raised)
+  [R] Print validation report
+>> Stand straight and wait for calibration...
+>> [quality] OK -> NO_PERSON | no person detected
+>> Frame quality summary (after calibration): OK=0 NO_PERSON=307 LOW_CONFIDENCE=0 STALE_DATA=0 INVALID_DATA=0
+>> Occlusion summary (after calibration): FULL=0 PARTIAL=0 CAMERA_DEGRADED=307
+>> Keypoint jump check: 0 suspect leg-frames
+>> Performance: frames=307 loop_fps=5.1086 infer_ms mean=194.24 p50=194.239 p95=196.645
+>> Stats: results/thermal-20261129T094043Z/stats_3.json
+>> Session ended.
+>> Data: gait_data.csv
+>> Validation: validation_report.txt
+[0;93m2026-11-29 09:44:49.843904153 [W:onnxruntime:PoseDetector, device_discovery.cc:164 DiscoverDevicesForPlatform] GPU device discovery failed: device_discovery.cc:89 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+[PoseDetector] Loaded: models/yolov8n-pose-int8-head_fp32.onnx
+[2:22:30.168779533] [24717] [1;32m INFO [1;37mCamera [1;34mcamera_manager.cpp:340 [0mlibcamera v0.0.0+6489-lf-6.18.2-1.0.0
+[2:22:30.292196408] [24722] [1;32m INFO [1;37mIPAProxy [1;34mipa_proxy.cpp:180 [0mUsing tuning file /usr/share/libcamera/ipa/nxp/neo/os08a20.yaml
+[2:22:30.292375075] [24722] [1;32m INFO [1;37mNxpNeoIPA [1;34mneo_ipa.cpp:146 [0;32mnxpneo: [0mIPANxpNeo NXPNEO_IPA_v0.0.0+6489-lf-6.18.2-1.0.0
+[2:22:30.293463283] [24722] [1;32m INFO [1;37mCamera [1;34mcamera_manager.cpp:223 [0mAdding camera '/base/soc/bus@42000000/i2c@42540000/os08a20_mipi@36' for pipeline handler nxp/neo
+[2:22:30.297083325] [24723] [1;32m INFO [1;37mCamera [1;34mcamera.cpp:1215 [0mconfiguring streams: (0) 1920x1080-YUYV/sYCC
+[ WARN:0@1.103] global cap_gstreamer.cpp:1754 open OpenCV | GStreamer warning: unable to query duration of stream
+[ WARN:0@1.103] global cap_gstreamer.cpp:1777 open OpenCV | GStreamer warning: Cannot query video position: status=0, value=-1, duration=-1
+Camera opened
+Controls:
+  [Q] Quit and save
+  [C] Recalibrate
+  [A] Log Test A (Standing straight)
+  [B] Log Test B (Semi-squat)
+  [E] Log Test C (Deep squat)
+  [D] Log Test D (One leg raised)
+  [R] Print validation report
+>> Stand straight and wait for calibration...
+>> [quality] OK -> NO_PERSON | no person detected
+>> Frame quality summary (after calibration): OK=0 NO_PERSON=309 LOW_CONFIDENCE=0 STALE_DATA=0 INVALID_DATA=0
+>> Occlusion summary (after calibration): FULL=0 PARTIAL=0 CAMERA_DEGRADED=309
+>> Keypoint jump check: 0 suspect leg-frames
+>> Performance: frames=309 loop_fps=5.13578 infer_ms mean=193.217 p50=193.001 p95=194.8
+>> Stats: results/thermal-20261129T094043Z/stats_4.json
+>> Session ended.
+>> Data: gait_data.csv
+>> Validation: validation_report.txt
+[0;93m2026-11-29 09:45:51.450518516 [W:onnxruntime:PoseDetector, device_discovery.cc:164 DiscoverDevicesForPlatform] GPU device discovery failed: device_discovery.cc:89 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+[PoseDetector] Loaded: models/yolov8n-pose-int8-head_fp32.onnx
+[2:23:31.769913687] [24851] [1;32m INFO [1;37mCamera [1;34mcamera_manager.cpp:340 [0mlibcamera v0.0.0+6489-lf-6.18.2-1.0.0
+[2:23:31.890609354] [24866] [1;32m INFO [1;37mIPAProxy [1;34mipa_proxy.cpp:180 [0mUsing tuning file /usr/share/libcamera/ipa/nxp/neo/os08a20.yaml
+[2:23:31.890809896] [24866] [1;32m INFO [1;37mNxpNeoIPA [1;34mneo_ipa.cpp:146 [0;32mnxpneo: [0mIPANxpNeo NXPNEO_IPA_v0.0.0+6489-lf-6.18.2-1.0.0
+[2:23:31.892101479] [24866] [1;32m INFO [1;37mCamera [1;34mcamera_manager.cpp:223 [0mAdding camera '/base/soc/bus@42000000/i2c@42540000/os08a20_mipi@36' for pipeline handler nxp/neo
+[2:23:31.895466896] [24867] [1;32m INFO [1;37mCamera [1;34mcamera.cpp:1215 [0mconfiguring streams: (0) 1920x1080-YUYV/sYCC
+[ WARN:0@1.091] global cap_gstreamer.cpp:1754 open OpenCV | GStreamer warning: unable to query duration of stream
+[ WARN:0@1.092] global cap_gstreamer.cpp:1777 open OpenCV | GStreamer warning: Cannot query video position: status=0, value=-1, duration=-1
+Camera opened
+Controls:
+  [Q] Quit and save
+  [C] Recalibrate
+  [A] Log Test A (Standing straight)
+  [B] Log Test B (Semi-squat)
+  [E] Log Test C (Deep squat)
+  [D] Log Test D (One leg raised)
+  [R] Print validation report
+>> Stand straight and wait for calibration...
+>> [quality] OK -> NO_PERSON | no person detected
+>> Frame quality summary (after calibration): OK=0 NO_PERSON=310 LOW_CONFIDENCE=0 STALE_DATA=0 INVALID_DATA=0
+>> Occlusion summary (after calibration): FULL=0 PARTIAL=0 CAMERA_DEGRADED=310
+>> Keypoint jump check: 0 suspect leg-frames
+>> Performance: frames=310 loop_fps=5.16477 infer_ms mean=192.136 p50=191.885 p95=193.711
+>> Stats: results/thermal-20261129T094043Z/stats_5.json
+>> Session ended.
+>> Data: gait_data.csv
+>> Validation: validation_report.txt
+[0;93m2026-11-29 09:46:52.899720170 [W:onnxruntime:PoseDetector, device_discovery.cc:164 DiscoverDevicesForPlatform] GPU device discovery failed: device_discovery.cc:89 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+[PoseDetector] Loaded: models/yolov8n-pose-int8-head_fp32.onnx
+[2:24:33.211924758] [25000] [1;32m INFO [1;37mCamera [1;34mcamera_manager.cpp:340 [0mlibcamera v0.0.0+6489-lf-6.18.2-1.0.0
+[2:24:33.332554259] [25005] [1;32m INFO [1;37mIPAProxy [1;34mipa_proxy.cpp:180 [0mUsing tuning file /usr/share/libcamera/ipa/nxp/neo/os08a20.yaml
+[2:24:33.332753175] [25005] [1;32m INFO [1;37mNxpNeoIPA [1;34mneo_ipa.cpp:146 [0;32mnxpneo: [0mIPANxpNeo NXPNEO_IPA_v0.0.0+6489-lf-6.18.2-1.0.0
+[2:24:33.333968759] [25005] [1;32m INFO [1;37mCamera [1;34mcamera_manager.cpp:223 [0mAdding camera '/base/soc/bus@42000000/i2c@42540000/os08a20_mipi@36' for pipeline handler nxp/neo
+[2:24:33.337548592] [25006] [1;32m INFO [1;37mCamera [1;34mcamera.cpp:1215 [0mconfiguring streams: (0) 1920x1080-YUYV/sYCC
+[ WARN:0@1.089] global cap_gstreamer.cpp:1754 open OpenCV | GStreamer warning: unable to query duration of stream
+[ WARN:0@1.089] global cap_gstreamer.cpp:1777 open OpenCV | GStreamer warning: Cannot query video position: status=0, value=-1, duration=-1
+Camera opened
+Controls:
+  [Q] Quit and save
+  [C] Recalibrate
+  [A] Log Test A (Standing straight)
+  [B] Log Test B (Semi-squat)
+  [E] Log Test C (Deep squat)
+  [D] Log Test D (One leg raised)
+  [R] Print validation report
+>> Stand straight and wait for calibration...
+>> [quality] OK -> NO_PERSON | no person detected
+>> Frame quality summary (after calibration): OK=0 NO_PERSON=309 LOW_CONFIDENCE=0 STALE_DATA=0 INVALID_DATA=0
+>> Occlusion summary (after calibration): FULL=0 PARTIAL=0 CAMERA_DEGRADED=309
+>> Keypoint jump check: 0 suspect leg-frames
+>> Performance: frames=309 loop_fps=5.14603 infer_ms mean=192.821 p50=192.402 p95=195.666
+>> Stats: results/thermal-20261129T094043Z/stats_6.json
+>> Session ended.
+>> Data: gait_data.csv
+>> Validation: validation_report.txt
+[0;93m2026-11-29 09:47:54.374776616 [W:onnxruntime:PoseDetector, device_discovery.cc:164 DiscoverDevicesForPlatform] GPU device discovery failed: device_discovery.cc:89 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+[PoseDetector] Loaded: models/yolov8n-pose-int8-head_fp32.onnx
+[2:25:34.689682121] [25134] [1;32m INFO [1;37mCamera [1;34mcamera_manager.cpp:340 [0mlibcamera v0.0.0+6489-lf-6.18.2-1.0.0
+[2:25:34.813110704] [25139] [1;32m INFO [1;37mIPAProxy [1;34mipa_proxy.cpp:180 [0mUsing tuning file /usr/share/libcamera/ipa/nxp/neo/os08a20.yaml
+[2:25:34.813316413] [25139] [1;32m INFO [1;37mNxpNeoIPA [1;34mneo_ipa.cpp:146 [0;32mnxpneo: [0mIPANxpNeo NXPNEO_IPA_v0.0.0+6489-lf-6.18.2-1.0.0
+[2:25:34.814545079] [25139] [1;32m INFO [1;37mCamera [1;34mcamera_manager.cpp:223 [0mAdding camera '/base/soc/bus@42000000/i2c@42540000/os08a20_mipi@36' for pipeline handler nxp/neo
+[2:25:34.818260413] [25140] [1;32m INFO [1;37mCamera [1;34mcamera.cpp:1215 [0mconfiguring streams: (0) 1920x1080-YUYV/sYCC
+[ WARN:0@1.115] global cap_gstreamer.cpp:1754 open OpenCV | GStreamer warning: unable to query duration of stream
+[ WARN:0@1.115] global cap_gstreamer.cpp:1777 open OpenCV | GStreamer warning: Cannot query video position: status=0, value=-1, duration=-1
+Camera opened
+Controls:
+  [Q] Quit and save
+  [C] Recalibrate
+  [A] Log Test A (Standing straight)
+  [B] Log Test B (Semi-squat)
+  [E] Log Test C (Deep squat)
+  [D] Log Test D (One leg raised)
+  [R] Print validation report
+>> Stand straight and wait for calibration...
+>> [quality] OK -> NO_PERSON | no person detected
+>> Frame quality summary (after calibration): OK=0 NO_PERSON=308 LOW_CONFIDENCE=0 STALE_DATA=0 INVALID_DATA=0
+>> Occlusion summary (after calibration): FULL=0 PARTIAL=0 CAMERA_DEGRADED=308
+>> Keypoint jump check: 0 suspect leg-frames
+>> Performance: frames=308 loop_fps=5.13176 infer_ms mean=193.368 p50=193.155 p95=195.378
+>> Stats: results/thermal-20261129T094043Z/stats_7.json
+>> Session ended.
+>> Data: gait_data.csv
+>> Validation: validation_report.txt
+[0;93m2026-11-29 09:48:55.848080061 [W:onnxruntime:PoseDetector, device_discovery.cc:164 DiscoverDevicesForPlatform] GPU device discovery failed: device_discovery.cc:89 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+[PoseDetector] Loaded: models/yolov8n-pose-int8-head_fp32.onnx
+[2:26:36.167471067] [25270] [1;32m INFO [1;37mCamera [1;34mcamera_manager.cpp:340 [0mlibcamera v0.0.0+6489-lf-6.18.2-1.0.0
+[2:26:36.287651609] [25275] [1;32m INFO [1;37mIPAProxy [1;34mipa_proxy.cpp:180 [0mUsing tuning file /usr/share/libcamera/ipa/nxp/neo/os08a20.yaml
+[2:26:36.287847067] [25275] [1;32m INFO [1;37mNxpNeoIPA [1;34mneo_ipa.cpp:146 [0;32mnxpneo: [0mIPANxpNeo NXPNEO_IPA_v0.0.0+6489-lf-6.18.2-1.0.0
+[2:26:36.289109359] [25275] [1;32m INFO [1;37mCamera [1;34mcamera_manager.cpp:223 [0mAdding camera '/base/soc/bus@42000000/i2c@42540000/os08a20_mipi@36' for pipeline handler nxp/neo
+[2:26:36.292767067] [25276] [1;32m INFO [1;37mCamera [1;34mcamera.cpp:1215 [0mconfiguring streams: (0) 1920x1080-YUYV/sYCC
+[ WARN:0@1.091] global cap_gstreamer.cpp:1754 open OpenCV | GStreamer warning: unable to query duration of stream
+[ WARN:0@1.092] global cap_gstreamer.cpp:1777 open OpenCV | GStreamer warning: Cannot query video position: status=0, value=-1, duration=-1
+Camera opened
+Controls:
+  [Q] Quit and save
+  [C] Recalibrate
+  [A] Log Test A (Standing straight)
+  [B] Log Test B (Semi-squat)
+  [E] Log Test C (Deep squat)
+  [D] Log Test D (One leg raised)
+  [R] Print validation report
+>> Stand straight and wait for calibration...
+>> [quality] OK -> NO_PERSON | no person detected
+>> Frame quality summary (after calibration): OK=0 NO_PERSON=310 LOW_CONFIDENCE=0 STALE_DATA=0 INVALID_DATA=0
+>> Occlusion summary (after calibration): FULL=0 PARTIAL=0 CAMERA_DEGRADED=310
+>> Keypoint jump check: 0 suspect leg-frames
+>> Performance: frames=310 loop_fps=5.16188 infer_ms mean=192.228 p50=191.611 p95=195.311
+>> Stats: results/thermal-20261129T094043Z/stats_8.json
+>> Session ended.
+>> Data: gait_data.csv
+>> Validation: validation_report.txt
+[0;93m2026-11-29 09:49:57.324525133 [W:onnxruntime:PoseDetector, device_discovery.cc:164 DiscoverDevicesForPlatform] GPU device discovery failed: device_discovery.cc:89 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+[PoseDetector] Loaded: models/yolov8n-pose-int8-head_fp32.onnx
+[2:27:37.651975513] [25406] [1;32m INFO [1;37mCamera [1;34mcamera_manager.cpp:340 [0mlibcamera v0.0.0+6489-lf-6.18.2-1.0.0
+[2:27:37.772416888] [25411] [1;32m INFO [1;37mIPAProxy [1;34mipa_proxy.cpp:180 [0mUsing tuning file /usr/share/libcamera/ipa/nxp/neo/os08a20.yaml
+[2:27:37.772619971] [25411] [1;32m INFO [1;37mNxpNeoIPA [1;34mneo_ipa.cpp:146 [0;32mnxpneo: [0mIPANxpNeo NXPNEO_IPA_v0.0.0+6489-lf-6.18.2-1.0.0
+[2:27:37.773826430] [25411] [1;32m INFO [1;37mCamera [1;34mcamera_manager.cpp:223 [0mAdding camera '/base/soc/bus@42000000/i2c@42540000/os08a20_mipi@36' for pipeline handler nxp/neo
+[2:27:37.777899721] [25412] [1;32m INFO [1;37mCamera [1;34mcamera.cpp:1215 [0mconfiguring streams: (0) 1920x1080-YUYV/sYCC
+[ WARN:0@1.102] global cap_gstreamer.cpp:1754 open OpenCV | GStreamer warning: unable to query duration of stream
+[ WARN:0@1.103] global cap_gstreamer.cpp:1777 open OpenCV | GStreamer warning: Cannot query video position: status=0, value=-1, duration=-1
+Camera opened
+Controls:
+  [Q] Quit and save
+  [C] Recalibrate
+  [A] Log Test A (Standing straight)
+  [B] Log Test B (Semi-squat)
+  [E] Log Test C (Deep squat)
+  [D] Log Test D (One leg raised)
+  [R] Print validation report
+>> Stand straight and wait for calibration...
+>> [quality] OK -> NO_PERSON | no person detected
+>> Frame quality summary (after calibration): OK=0 NO_PERSON=238 LOW_CONFIDENCE=0 STALE_DATA=0 INVALID_DATA=0
+>> Occlusion summary (after calibration): FULL=0 PARTIAL=0 CAMERA_DEGRADED=238
+>> Keypoint jump check: 0 suspect leg-frames
+>> Performance: frames=238 loop_fps=5.12981 infer_ms mean=193.452 p50=193.277 p95=195.018
+>> Stats: results/thermal-20261129T094043Z/stats_9.json
+>> Session ended.
+>> Data: gait_data.csv
+>> Validation: validation_report.txt

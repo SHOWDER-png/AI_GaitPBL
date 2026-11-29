@@ -1,0 +1,58 @@
+{
+ "board_onnxruntime": "1.23.2",
+ "available_providers": [
+  "NeutronExecutionProvider",
+  "CPUExecutionProvider"
+ ],
+ "reference": "models/yolov8n-pose.onnx on CPU",
+ "frames": [
+  "no_person/no_person_frame_439.png",
+  "standing/standing_frame_94.png",
+  "walking/walking_far_frame_251.png",
+  "walking/walking_mid_frame_298.png",
+  "walking/walking_near_frame_346.png"
+ ],
+ "runs": 10,
+ "threads": 6,
+ "results": [
+  {
+   "model": "models/yolov8n-pose.onnx",
+   "model_bytes": 13447319,
+   "provider": "cpu",
+   "session_create_ms": 134.2,
+   "node_placement": {
+    "CPUExecutionProvider": 205
+   },
+   "neutron_log": [],
+   "error": null,
+   "latency_ms_mean": 477.94,
+   "latency_ms_p50": 476.9,
+   "latency_ms_p95": 478.1,
+   "fps_inference_only": 2.1,
+   "person_agreement": 1.0,
+   "lower_kp_err_px_mean": 0.0,
+   "lower_kp_err_px_max": 0.0
+  },
+  {
+   "model": "models/yolov8n-pose.onnx",
+   "model_bytes": 13447319,
+   "provider": "npu",
+   "session_create_ms": 141.5,
+   "node_placement": {
+    "CPUExecutionProvider": 205
+   },
+   "neutron_log": [
+    "Neutron: NEUTRON_IOCTL_BUFFER_CREATE failed!: Cannot allocate memory",
+    "\u001b[0;93m2026-11-29 09:18:48.427705908 [W:onnxruntime:Default, neutron_execution_provider.cc:146 NeutronExecutionProvider] Only NeutronGraph op will be assigned to NPU.\u001b[m"
+   ],
+   "error": null,
+   "latency_ms_mean": 475.0,
+   "latency_ms_p50": 475.11,
+   "latency_ms_p95": 475.42,
+   "fps_inference_only": 2.1,
+   "person_agreement": 1.0,
+   "lower_kp_err_px_mean": 0.0,
+   "lower_kp_err_px_max": 0.0
+  }
+ ]
+}
