@@ -468,6 +468,16 @@ int main(int argc, char* argv[]) {
     cv::VideoCapture cap;
     if (!live.video.empty()) {
         cap.open(live.video);
+#if defined(__linux__)
+        // On the FRDM-i.MX95 OpenCV hands files to NXP's aiurdemux, which cannot read the MJPG
+        // AVI files that --record writes; use the standard GStreamer elements instead.
+        if (!cap.isOpened()) {
+            cap.open("filesrc location=\"" + live.video +
+                         "\" ! avidemux ! jpegdec ! videoconvert ! video/x-raw,format=BGR "
+                         "! appsink sync=false",
+                     cv::CAP_GSTREAMER);
+        }
+#endif
     } else {
 #if defined(__linux__)
     // FRDM-IMX95: capture through libcamera/NeoISP via GStreamer.

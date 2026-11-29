@@ -13,6 +13,7 @@
 // Limitation measured with case 3: when only one leg is covered, YOLOv8n-pose still reports that
 // leg with high confidence (it infers the hidden joints, 20-30 px off), so a confidence-based
 // fallback cannot detect that kind of occlusion. The printed table records it on every run.
+#include <cstdlib>
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
@@ -47,7 +48,10 @@ const Detection* first(const std::vector<Detection>& detections) {
 
 int main(int argc, char* argv[]) {
     const std::string manifest = argc > 1 ? argv[1] : "fixtures/manifest.csv";
-    const std::string model = argc > 2 ? argv[2] : "models/yolov8n-pose.onnx";
+    // GAIT_MODEL selects e.g. the INT8 model on the board, where FP32 on the CPU is too slow
+    // for the 500 ms freshness rule (about 0.5-1.1 s per frame).
+    const char* model_env = std::getenv("GAIT_MODEL");
+    const std::string model = argc > 2 ? argv[2] : (model_env ? model_env : "models/yolov8n-pose.onnx");
     std::ifstream input(manifest);
     if (!input) {
         std::cerr << "ERROR: cannot open manifest " << manifest << '\n';

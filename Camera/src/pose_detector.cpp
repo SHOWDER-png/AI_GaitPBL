@@ -1,4 +1,5 @@
 #include "pose_detector.h"
+#include <cstdlib>
 #include <iostream>
 #include <algorithm>
 #include <numeric>
@@ -8,7 +9,11 @@ PoseDetector::PoseDetector(const std::string& model_path)
     : ort_ready_((gait_ort::init(), true)),
       env_(ORT_LOGGING_LEVEL_WARNING, "PoseDetector")
 {
-    opts_.SetIntraOpNumThreads(2);
+    // Inference threads: 4 by default (the A55 has 6 cores; leave room for capture/display).
+    // Measured on the FRDM-i.MX95, FP32 CPU: 2 threads 1067 ms, 6 threads 478 ms per frame.
+    int threads = 4;
+    if (const char* env = std::getenv("GAIT_THREADS")) threads = std::max(1, std::atoi(env));
+    opts_.SetIntraOpNumThreads(threads);
     opts_.SetGraphOptimizationLevel(ORT_ENABLE_ALL);
     session_ = Ort::Session(env_, model_path.c_str(), opts_);
     std::cout << "[PoseDetector] Loaded: " << model_path << "\n";
