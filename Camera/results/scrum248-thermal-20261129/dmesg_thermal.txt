@@ -1,0 +1,2 @@
+[    0.404238] thermal_sys: Registered thermal governor 'step_wise'
+[    0.411421] thermal_sys: Registered thermal governor 'power_allocator'

@@ -1,0 +1,6 @@
+a55-thermal: start 55.5 C, max 72.4 C, end 72.1 C
+ana-thermal: start 55.0 C, max 70.4 C, end 70.4 C
+pf09: start 105.0 C, max 105.0 C, end 105.0 C
+pf53_arm: start 105.0 C, max 105.0 C, end 105.0 C
+pf53_soc: start 105.0 C, max 105.0 C, end 105.0 C
+"loop_fps":5.13305 "infer_ms_mean":193.328 "loop_fps":5.15727 "infer_ms_mean":192.419 "loop_fps":5.1589 "infer_ms_mean":192.353 "loop_fps":5.1086 "infer_ms_mean":194.24 "loop_fps":5.13578 "infer_ms_mean":193.217 "loop_fps":5.16477 "infer_ms_mean":192.136 "loop_fps":5.14603 "infer_ms_mean":192.821 "loop_fps":5.13176 "infer_ms_mean":193.368 "loop_fps":5.16188 "infer_ms_mean":192.228 

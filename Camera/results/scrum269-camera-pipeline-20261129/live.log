@@ -1,0 +1,31 @@
+[0;93m2026-11-29 09:39:32.909929419 [W:onnxruntime:PoseDetector, device_discovery.cc:164 DiscoverDevicesForPlatform] GPU device discovery failed: device_discovery.cc:89 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+[PoseDetector] Loaded: models/yolov8n-pose-int8-head_fp32.onnx
+[2:17:13.229658840] [24055] [1;32m INFO [1;37mCamera [1;34mcamera_manager.cpp:340 [0mlibcamera v0.0.0+6489-lf-6.18.2-1.0.0
+[2:17:13.350177924] [24060] [1;32m INFO [1;37mIPAProxy [1;34mipa_proxy.cpp:180 [0mUsing tuning file /usr/share/libcamera/ipa/nxp/neo/os08a20.yaml
+[2:17:13.350357715] [24060] [1;32m INFO [1;37mNxpNeoIPA [1;34mneo_ipa.cpp:146 [0;32mnxpneo: [0mIPANxpNeo NXPNEO_IPA_v0.0.0+6489-lf-6.18.2-1.0.0
+[2:17:13.351443674] [24060] [1;32m INFO [1;37mCamera [1;34mcamera_manager.cpp:223 [0mAdding camera '/base/soc/bus@42000000/i2c@42540000/os08a20_mipi@36' for pipeline handler nxp/neo
+[2:17:13.355010924] [24061] [1;32m INFO [1;37mCamera [1;34mcamera.cpp:1215 [0mconfiguring streams: (0) 1920x1080-YUYV/sYCC
+[ WARN:0@1.092] global cap_gstreamer.cpp:1754 open OpenCV | GStreamer warning: unable to query duration of stream
+[ WARN:0@1.092] global cap_gstreamer.cpp:1777 open OpenCV | GStreamer warning: Cannot query video position: status=0, value=-1, duration=-1
+Camera opened
+Controls:
+  [Q] Quit and save
+  [C] Recalibrate
+  [A] Log Test A (Standing straight)
+  [B] Log Test B (Semi-squat)
+  [E] Log Test C (Deep squat)
+  [D] Log Test D (One leg raised)
+  [R] Print validation report
+>> Stand straight and wait for calibration...
+
+====== V4L2ENC: 1.26.6 build on Feb  4 2026 05:41:58. ======
+>> [quality] OK -> NO_PERSON | no person detected
+>> Frame quality summary (after calibration): OK=0 NO_PERSON=102 LOW_CONFIDENCE=0 STALE_DATA=0 INVALID_DATA=0
+>> Occlusion summary (after calibration): FULL=0 PARTIAL=0 CAMERA_DEGRADED=102
+>> Keypoint jump check: 0 suspect leg-frames
+>> Performance: frames=102 loop_fps=5.07855 infer_ms mean=192.681 p50=192.31 p95=196.594
+>> Stats: results/camera-pipeline-20261129T093932Z/live.json
+>> Recording: results/camera-pipeline-20261129T093932Z/clip.avi
+>> Session ended.
+>> Data: gait_data.csv
+>> Validation: validation_report.txt
