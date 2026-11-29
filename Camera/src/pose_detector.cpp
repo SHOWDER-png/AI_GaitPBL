@@ -5,7 +5,8 @@
 #include "offline_validation.h"
 
 PoseDetector::PoseDetector(const std::string& model_path)
-    : env_(ORT_LOGGING_LEVEL_WARNING, "PoseDetector")
+    : ort_ready_((gait_ort::init(), true)),
+      env_(ORT_LOGGING_LEVEL_WARNING, "PoseDetector")
 {
     opts_.SetIntraOpNumThreads(2);
     opts_.SetGraphOptimizationLevel(ORT_ENABLE_ALL);

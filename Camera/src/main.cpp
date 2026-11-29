@@ -1,4 +1,8 @@
+#include <algorithm>
+#include <cctype>
+#include <cstdlib>
 #include <iostream>
+#include <vector>
 #include <fstream>
 #include <sstream>
 #include <chrono>
@@ -11,6 +15,7 @@
 #include <utility>
 #include <opencv2/opencv.hpp>
 #include "pose_detector.h"
+#include "keypoint_jump.h"
 #include "angle_calc.h"
 #include "offline_inference.h"
 #include "offline_validation.h"
@@ -376,12 +381,60 @@ void print_usage(const char* program) {
               << " --offline [--manifest fixtures/manifest.csv]"
                  " [--threshold 0.3] [--keypoint-threshold 0.5]"
                  " [--output offline-inference]\n"
-              << "  " << program << " [camera-index]\n";
+              << "  " << program << " [camera-index] [live options]\n"
+              << "Live options:\n"
+                 "  --headless          no window (board without a display); stop with Ctrl-C\n"
+                 "  --seconds N         stop after N seconds\n"
+                 "  --video FILE        read frames from a recorded video instead of the camera\n"
+                 "  --record FILE.avi   save the raw camera frames (MJPG) for later replay/tuning\n"
+                 "  --stats FILE.json   write frame counts, capture FPS and inference times\n"
+                 "  --no-jump-check     disable the keypoint jump check (SCRUM-201)\n"
+                 "  --skip-calibration  start measuring immediately (replays, benchmarks)\n";
+}
+
+struct LiveOptions {
+    bool headless = false;
+    double seconds = 0.0;          // 0 = until quit
+    std::string video;             // empty = camera
+    std::string record;
+    std::string stats;
+    bool jump_check = true;
+    bool skip_calibration = false;
+    int camera_index = 0;
+};
+
+LiveOptions parse_live_options(int argc, char* argv[]) {
+    LiveOptions o;
+    for (int i = 1; i < argc; ++i) {
+        const std::string a = argv[i];
+        auto value = [&]() -> std::string {
+            if (i + 1 >= argc) throw std::invalid_argument(a + " needs a value");
+            return argv[++i];
+        };
+        if (a == "--headless") o.headless = true;
+        else if (a == "--seconds") o.seconds = std::stod(value());
+        else if (a == "--video") o.video = value();
+        else if (a == "--record") o.record = value();
+        else if (a == "--stats") o.stats = value();
+        else if (a == "--no-jump-check") o.jump_check = false;
+        else if (a == "--skip-calibration") o.skip_calibration = true;
+        else if (!a.empty() && std::isdigit(static_cast<unsigned char>(a[0]))) o.camera_index = std::stoi(a);
+        else throw std::invalid_argument("unknown option " + a);
+    }
+    return o;
+}
+
+double percentile(std::vector<double> v, double p) {
+    if (v.empty()) return 0.0;
+    std::sort(v.begin(), v.end());
+    const size_t k = static_cast<size_t>(std::min<double>(v.size() - 1, p * (v.size() - 1) + 0.5));
+    return v[k];
 }
 
 }  // namespace
 
 int main(int argc, char* argv[]) {
+    gait_ort::init();  // before any Ort:: call (Ort::GetVersionString in the reports)
     std::signal(SIGINT,  signal_handler);
     std::signal(SIGTERM, signal_handler);
 
@@ -399,10 +452,23 @@ int main(int argc, char* argv[]) {
         }
     }
 
-    std::string model_path = "models/yolov8n-pose.onnx";
+    LiveOptions live;
+    try {
+        live = parse_live_options(argc, argv);
+    } catch (const std::exception& error) {
+        std::cerr << error.what() << "\n";
+        print_usage(argv[0]);
+        return 1;
+    }
+    const char* model_env = std::getenv("GAIT_MODEL");
+    std::string model_path = model_env ? model_env : "models/yolov8n-pose.onnx";
 
     PoseDetector detector(model_path);
 
+    cv::VideoCapture cap;
+    if (!live.video.empty()) {
+        cap.open(live.video);
+    } else {
 #if defined(__linux__)
     // FRDM-IMX95: capture through libcamera/NeoISP via GStreamer.
     // Requires LIBCAMERA_PIPELINES_MATCH_LIST=nxp/neo to be set in the
@@ -411,14 +477,14 @@ int main(int argc, char* argv[]) {
     // The camera only delivers 1920x1080 or 3840x2160: capture 1080p, scale to 1280x720.
     const std::string pipeline =
         board_camera::build_pipeline(board_camera::PipelineConfig{});
-    cv::VideoCapture cap(pipeline, cv::CAP_GSTREAMER);
+    cap.open(pipeline, cv::CAP_GSTREAMER);
 #else
-    int cam_index = (argc > 1) ? std::stoi(argv[1]) : 0;
-    cv::VideoCapture cap(cam_index);
+    cap.open(live.camera_index);
     cap.set(cv::CAP_PROP_FRAME_WIDTH,  1280);
     cap.set(cv::CAP_PROP_FRAME_HEIGHT, 720);
     cap.set(cv::CAP_PROP_FPS, 30);
 #endif
+    }
     if (!cap.isOpened()) {
         std::cerr << "Cannot open camera\n";
         return 1;
@@ -475,6 +541,18 @@ int main(int argc, char* argv[]) {
     occlusion::Tracker occlusion_tracker;
     occlusion::Mode last_mode = occlusion::Mode::CAMERA_DEGRADED;
     long long mode_counts[3] = {0, 0, 0};
+    keypoint_jump::Guard jump_guard;
+    long long jump_suspect_legs = 0;
+    if (live.skip_calibration) calibrated = true;
+    cv::VideoWriter recorder;
+    long long frames_total = 0;
+    std::vector<double> infer_samples, frame_gap_samples;
+    double last_capture_ms = -1.0;
+    auto show = [&](const cv::Mat& image) -> int {
+        if (live.headless) return -1;
+        cv::imshow("Gait Detection [C++]", image);
+        return cv::waitKey(1);
+    };
     auto ms_since_start = [&t0]() {
         return std::chrono::duration<double, std::milli>(
                    std::chrono::steady_clock::now() - t0).count();
@@ -483,11 +561,40 @@ int main(int argc, char* argv[]) {
     while (g_running) {
         if (!cap.read(frame) || frame.empty()) break;
         const double capture_ms = ms_since_start();
+        if (live.seconds > 0 && capture_ms > live.seconds * 1000.0) break;
+        if (!live.record.empty()) {
+            if (!recorder.isOpened()) {
+                recorder.open(live.record, cv::VideoWriter::fourcc('M', 'J', 'P', 'G'), 30.0,
+                              frame.size());
+                if (!recorder.isOpened()) std::cerr << "Cannot write " << live.record << "\n";
+            }
+            if (recorder.isOpened()) recorder.write(frame);
+        }
+        ++frames_total;
+        if (last_capture_ms >= 0) frame_gap_samples.push_back(capture_ms - last_capture_ms);
+        last_capture_ms = capture_ms;
 
         auto t1      = std::chrono::steady_clock::now();
         auto dets    = detector.detect(frame, 0.3f);
         float inf_ms = std::chrono::duration<float, std::milli>(
                        std::chrono::steady_clock::now() - t1).count();
+        infer_samples.push_back(inf_ms);
+
+        // Keypoint jump check (SCRUM-201 follow-up): a knee/ankle that moved faster than a leg
+        // can is an invented position; mask it so the quality gate and fallback treat it as hidden.
+        if (live.jump_check && calibrated) {
+            if (dets.empty()) {
+                jump_guard.reset();
+            } else {
+                const auto jr = jump_guard.check_and_mask(dets[0], capture_ms);
+                for (const auto* leg : {&jr.left, &jr.right}) {
+                    if (!leg->suspect) continue;
+                    ++jump_suspect_legs;
+                    std::cout << ">> [jump] " << leg->reason << " (allowed "
+                              << (int)(leg->allowed_bh * 100.f) << "%)\n";
+                }
+            }
+        }
 
         // ── Calibration phase ─────────────────────────────────
         if (!calibrated) {
@@ -523,8 +630,7 @@ int main(int argc, char* argv[]) {
                 }
             }
 
-            cv::imshow("Gait Detection [C++]", frame);
-            if (cv::waitKey(1) == 'q') break;
+            if (show(frame) == 'q') break;
             continue;
         }
 
@@ -705,10 +811,8 @@ int main(int argc, char* argv[]) {
             {20, frame.rows-15},
             cv::FONT_HERSHEY_SIMPLEX, 0.45, {200,200,200}, 1);
 
-        cv::imshow("Gait Detection [C++]", frame);
-
         // ── Key handling ──────────────────────────────────────
-        int key = cv::waitKey(1);
+        int key = show(frame);
 
         if (key == 'q' || key == 'Q') {
             std::cout << ">> [Q] Quitting...\n";
@@ -861,8 +965,45 @@ int main(int argc, char* argv[]) {
                   << "=" << mode_counts[m];
     std::cout << "\n";
 
+    std::cout << ">> Keypoint jump check: " << jump_suspect_legs << " suspect leg-frames\n";
+    double mean_inf = 0;
+    for (double v : infer_samples) mean_inf += v;
+    if (!infer_samples.empty()) mean_inf /= infer_samples.size();
+    double mean_gap = 0;
+    for (double v : frame_gap_samples) mean_gap += v;
+    if (!frame_gap_samples.empty()) mean_gap /= frame_gap_samples.size();
+    const double loop_fps = mean_gap > 0 ? 1000.0 / mean_gap : 0.0;
+    std::cout << ">> Performance: frames=" << frames_total << " loop_fps=" << loop_fps
+              << " infer_ms mean=" << mean_inf << " p50=" << percentile(infer_samples, 0.5)
+              << " p95=" << percentile(infer_samples, 0.95) << "\n";
+    if (!live.stats.empty()) {
+        std::ofstream st(live.stats);
+        st << "{\"source\":\"" << json_escape(live.video.empty() ? "camera" : live.video)
+           << "\",\"model\":\"" << json_escape(model_path)
+           << "\",\"onnx_runtime_version\":\"" << json_escape(Ort::GetVersionString())
+           << "\",\"frames\":" << frames_total << ",\"loop_fps\":" << loop_fps
+           << ",\"infer_ms_mean\":" << mean_inf
+           << ",\"infer_ms_p50\":" << percentile(infer_samples, 0.5)
+           << ",\"infer_ms_p95\":" << percentile(infer_samples, 0.95)
+           << ",\"jump_suspect_leg_frames\":" << jump_suspect_legs
+           << ",\"quality_counts\":{";
+        for (int q = 0; q < 5; ++q)
+            st << (q ? "," : "") << "\""
+               << frame_quality::to_string(static_cast<frame_quality::Status>(q))
+               << "\":" << quality_counts[q];
+        st << "},\"occlusion_counts\":{";
+        for (int m = 0; m < 3; ++m)
+            st << (m ? "," : "") << "\"" << occlusion::to_string(static_cast<occlusion::Mode>(m))
+               << "\":" << mode_counts[m];
+        st << "}}\n";
+        std::cout << ">> Stats: " << live.stats << "\n";
+    }
+    if (recorder.isOpened()) {
+        recorder.release();
+        std::cout << ">> Recording: " << live.record << "\n";
+    }
     cap.release();
-    cv::destroyAllWindows();
+    if (!live.headless) cv::destroyAllWindows();
     csv.flush();  csv.close();
     report.flush(); report.close();
     std::cout << ">> Session ended.\n";

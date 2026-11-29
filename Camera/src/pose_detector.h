@@ -2,7 +2,7 @@
 #include <string>
 #include <vector>
 #include <opencv2/opencv.hpp>
-#include <onnxruntime_cxx_api.h>
+#include "ort_compat.h"
 
 struct Landmark {
     float x, y;      // pixel coordinates
@@ -32,6 +32,7 @@ public:
     static constexpr int R_ANKLE     = 16;
 
 private:
+    bool                ort_ready_;  // must stay first: selects the ONNX Runtime API before env_
     Ort::Env            env_;
     Ort::Session        session_{nullptr};
     Ort::SessionOptions opts_;

@@ -38,10 +38,23 @@ else()
 endif()
 message(STATUS "ONNX Runtime: ${ONNXRUNTIME_ROOT}")
 
-if(APPLE)
-    set(ORT_LIB "${ONNXRUNTIME_ROOT}/lib/libonnxruntime.dylib")
-else()
-    set(ORT_LIB "${ONNXRUNTIME_ROOT}/lib/libonnxruntime.so")
+# ORT_LIB can be given directly, e.g. the board image's own runtime:
+#   -DORT_LIB=/usr/lib/libonnxruntime.so.1 -DGAIT_ORT_API_VERSION=23 (see board/BOARD_BUILD.md)
+set(ORT_LIB "" CACHE FILEPATH "ONNX Runtime library to link (default: from ONNXRUNTIME_ROOT)")
+if(NOT ORT_LIB)
+    if(APPLE)
+        set(ORT_LIB "${ONNXRUNTIME_ROOT}/lib/libonnxruntime.dylib")
+    else()
+        set(ORT_LIB "${ONNXRUNTIME_ROOT}/lib/libonnxruntime.so")
+    endif()
+endif()
+# When the headers are newer than the runtime library, select the runtime's API level at
+# start-up instead of the headers' (src/ort_compat.h). Applied to every target so all
+# translation units agree on ORT_API_MANUAL_INIT.
+set(GAIT_ORT_API_VERSION "" CACHE STRING "ONNX Runtime C API level of the runtime library (empty = headers' level)")
+if(GAIT_ORT_API_VERSION)
+    add_compile_definitions(ORT_API_MANUAL_INIT GAIT_ORT_API_VERSION=${GAIT_ORT_API_VERSION})
+    message(STATUS "ONNX Runtime API level pinned to ${GAIT_ORT_API_VERSION}")
 endif()
 if(NOT EXISTS "${ORT_LIB}")
     message(FATAL_ERROR "ONNX Runtime library not found: ${ORT_LIB}\n"
@@ -158,6 +171,17 @@ if(BUILD_TESTING)
     add_test(NAME occlusion_replay
         COMMAND occlusion_replay
         WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
+
+    # SCRUM-201 follow-up: keypoint jump check (header-only; ORT only via pose_detector.h).
+    add_executable(keypoint_jump_tests tests/keypoint_jump_tests.cpp)
+    target_include_directories(keypoint_jump_tests PRIVATE
+        src
+        ${OpenCV_INCLUDE_DIRS}
+        ${ONNXRUNTIME_ROOT}/include/onnxruntime
+        ${ONNXRUNTIME_ROOT}/include
+    )
+    target_link_libraries(keypoint_jump_tests PRIVATE ${ORT_LIB})
+    add_test(NAME keypoint_jump_tests COMMAND keypoint_jump_tests)
 
     add_executable(board_camera_tests tests/board_camera_tests.cpp)
     target_include_directories(board_camera_tests PRIVATE src)
