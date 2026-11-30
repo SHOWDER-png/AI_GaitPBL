@@ -1,0 +1,3 @@
+﻿first rotation at 1804.57 s, gz = 1.06 rad/s
+sign of first rotation: POSITIVE
+angle of first rotation: 97.3 degrees
