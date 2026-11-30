@@ -1,0 +1,17 @@
+SCRUM-362 capture metrics: A1_acc_x_slide
+file                    : C:\imu_capture_c29\data\A1_acc_x_slide.csv
+header lines            : 8
+stale lines discarded   : 15  (buffered rows from the previous capture, before the header)
+boot log lines          : 0  (kept as '# log:' comments)
+target rate             : 100 Hz (period 10000 us)
+valid samples (n)       : 1450   (bad data lines: 0)
+seq range               : 0 .. 1449  (expected 1450)
+lost samples            : 0   loss = 0.000 %
+duration (t_us)         : 14.490 s
+schedule rate           : 99.999 Hz
+effective sample rate   : 99.999 Hz
+non-monotonic timestamps: 0
+dt mean / min / max     : 10000.1 / 9948 / 10071 us   (consecutive samples only, n=1449)
+jitter (std of dt)      : 18.1 us
+max |dt - period|       : 71 us
+device counters (last)  : # STAT slots=1400 written=1400 dropped=0 read_errors=0
