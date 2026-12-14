@@ -8,9 +8,7 @@ raw data over BLE to the NXP i.MX95 host. This file defines the **target layout*
 
 ## 0. Read first (mandatory)
 1. `WSL_BUILD.md` - how to build (WSL2 Ubuntu, SDK v3.3.4)
-2. `FIRMWARE_GUIDE.md` - older notes on FSR/IMU/threads. This README supersedes its file layout;
-   update that guide after the restructure so it matches.
-3. The existing sources: `src/main.c`, `fsr402.*`, and the teammate's `gait_ble.*`.
+2. The existing sources: `src/main.c`, `fsr402.*`, and the teammate's `gait_ble.*`.
    **Do not invent APIs.** Read each header before calling it. The existing `gait_ble` code is the
    source of truth for the BLE wire format today; extend it, do not rewrite it.
 
@@ -24,7 +22,7 @@ raw data over BLE to the NXP i.MX95 host. This file defines the **target layout*
 ```
 gait_node/
   CMakeLists.txt   prj.conf   sysbuild.conf   app.overlay   .gitignore
-  README.md   DOCKER_BUILD.md   FIRMWARE_GUIDE.md
+  README.md   DOCKER_BUILD.md
   src/
     main.c                      init modules, create threads, system controller (no sampling loop)
     system/
@@ -161,4 +159,3 @@ Where the old code goes:
 - Tree matches section 2 (only files whose phase is finished).
 - `west build -p always` passes with the SDK in `WSL_BUILD.md`.
 - IMU and 6 FSR values reach the host over BLE; no thread blocks; drops and late deadlines are counted.
-- `FIRMWARE_GUIDE.md` updated to the new layout.
