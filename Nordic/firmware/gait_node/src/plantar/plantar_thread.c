@@ -1,81 +1,124 @@
 /*
- * Plantar thread. The only code that touches the ADS7128 (I2C) after init.
+ * Plantar Thread
  *
- * Producer: every FSR_INTERVAL_MS (10 ms) reads 6 channels, prints to the USB
- * console and pushes a struct plantar_sample into the shared plantar queue
- * (data/data_queue). ble_thread is the consumer.
+ * Producer:
+ * - Mock mode: generate simulated FSR data.
+ * - Hardware mode: read real FSR402 through ADS7128.
+ *
+ * Both modes use the same plantar_sample structure
+ * and the same shared plantar queue.
  */
+
 #include <zephyr/kernel.h>
 #include <stdio.h>
 #include <errno.h>
+#include <stdint.h>
 
 #include "data/data_queue.h"
+#include "data/gait_data.h"
 #include "plantar/fsr402.h"
 #include "plantar/plantar_thread.h"
 #include "system/system_config.h"
 
+#ifdef CONFIG_GAIT_MOCK_DATA
+#include "mock/mock_signal.h"
+#endif
+
 static K_THREAD_STACK_DEFINE(fsr_stack, FSR_STACK_SIZE);
 static struct k_thread fsr_thread_data;
 
+static uint32_t dropped_samples;
+
 static void plantar_thread_fn(void *p1, void *p2, void *p3)
 {
-	ARG_UNUSED(p1);
-	ARG_UNUSED(p2);
-	ARG_UNUSED(p3);
+    ARG_UNUSED(p1);
+    ARG_UNUSED(p2);
+    ARG_UNUSED(p3);
 
-	int64_t next = k_uptime_get();
+    int64_t next = k_uptime_get();
 
-	while (1) {
-		uint16_t raw[FSR402_CHANNEL_COUNT];
-		uint32_t t_ms;
-		int rc;
+    printf("[PLANTAR] Producer started\n");
+    printf("[PLANTAR] Sampling rate: %d Hz\n",
+           FSR_SAMPLE_RATE_HZ);
 
-		next += FSR_INTERVAL_MS;
-		k_sleep(K_TIMEOUT_ABS_MS(next));
+    while (1) {
+        struct plantar_sample ps;
+        uint32_t t_ms;
+        int rc = 0;
 
-		/* Fell far behind: skip ahead instead of bursting. */
-		if (k_uptime_get() > next + FSR_INTERVAL_MS) {
-			next = k_uptime_get();
-		}
+        next += FSR_INTERVAL_MS;
+        k_sleep(K_TIMEOUT_ABS_MS(next));
 
-		t_ms = k_uptime_get_32();
-		rc = fsr402_read_all(raw);
-		if (rc != 0) {
-			printf("FSR read failed: rc=%d\n", rc);
-			continue;
-		}
+        t_ms = k_uptime_get_32();
 
-		printf("FSR,t_ms=%u,LH=%u,LB=%u,LT=%u,RH=%u,RB=%u,RT=%u\n", t_ms,
-		       raw[0], raw[1], raw[2], raw[3], raw[4], raw[5]);
+#ifdef CONFIG_GAIT_MOCK_DATA
 
-		struct plantar_sample ps = { .timestamp_ms = t_ms };
+        /* Generate six simulated FSR channels */
+        mock_plantar(t_ms, &ps);
 
-		for (int i = 0; i < PLANTAR_CHANNELS; i++) {
-			ps.fsr[i] = raw[i];
-		}
+#else
 
-		/* Queue full (consumer stalled/not connected): drop the OLDEST sample so
-		 * the queue always holds the newest data.
-		 */
-		if (data_queue_put_plantar(&ps, K_NO_WAIT) != 0) {
-			struct plantar_sample old;
+        /* Read real ADS7128 ADC data */
+        uint16_t raw[FSR402_CHANNEL_COUNT];
 
-			(void)data_queue_get_plantar(&old, K_NO_WAIT);
-			(void)data_queue_put_plantar(&ps, K_NO_WAIT);
-		}
-	}
+        rc = fsr402_read_all(raw);
+
+        if (rc != 0) {
+            printf("[PLANTAR] FSR read failed: %d\n", rc);
+            continue;
+        }
+
+        ps.timestamp_ms = t_ms;
+
+        for (int i = 0; i < PLANTAR_CHANNELS; i++) {
+            ps.fsr[i] = raw[i];
+        }
+
+#endif
+
+        /* Send sample to shared queue */
+        rc = data_queue_put_plantar(&ps, K_NO_WAIT);
+
+        if (rc != 0) {
+            struct plantar_sample old;
+
+            dropped_samples++;
+
+            /*
+             * Queue full:
+             * Drop oldest sample and retry once.
+             */
+            if (data_queue_get_plantar(&old, K_NO_WAIT) == 0) {
+                rc = data_queue_put_plantar(&ps, K_NO_WAIT);
+            }
+
+            if (rc != 0) {
+                dropped_samples++;
+            }
+        }
+    }
 }
 
 int plantar_thread_start(void)
 {
-	k_tid_t tid = k_thread_create(&fsr_thread_data, fsr_stack,
-				      K_THREAD_STACK_SIZEOF(fsr_stack), plantar_thread_fn,
-				      NULL, NULL, NULL, FSR_THREAD_PRIORITY, 0, K_NO_WAIT);
+    k_tid_t tid = k_thread_create(
+        &fsr_thread_data,
+        fsr_stack,
+        K_THREAD_STACK_SIZEOF(fsr_stack),
+        plantar_thread_fn,
+        NULL,
+        NULL,
+        NULL,
+        FSR_THREAD_PRIORITY,
+        0,
+        K_NO_WAIT
+    );
 
-	if (tid == NULL) {
-		return -ENOMEM;
-	}
+    if (tid == NULL) {
+        return -ENOMEM;
+    }
 
-	k_thread_name_set(tid, "plantar");
-	return 0;
+    k_thread_name_set(tid, "plantar");
+
+    return 0;
 }

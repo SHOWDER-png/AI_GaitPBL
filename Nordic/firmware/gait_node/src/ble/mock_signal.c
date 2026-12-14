@@ -44,7 +44,6 @@ void mock_plantar(uint32_t t_ms, struct plantar_sample *s)
 	s->timestamp_ms = t_ms;
 	for (int side = 0; side < 2; side++) { /* right foot = half a stride later */
 		uint32_t ph = phase(t_ms, side ? 500 : 0);
-
 		s->fsr[side * 3 + 0] = bump(ph, 0, 250, 3000);   /* heel */
 		s->fsr[side * 3 + 1] = bump(ph, 200, 650, 3500); /* ball */
 		s->fsr[side * 3 + 2] = bump(ph, 450, 800, 2500); /* toe */

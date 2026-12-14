@@ -4,8 +4,7 @@
 
 #include <zephyr/kernel.h>
 #include "data/gait_data.h"
-
-#define DATA_QUEUE_DEPTH 20
+#include "system/system_config.h"
 
 /* Plantar queue */
 int data_queue_put_plantar(
