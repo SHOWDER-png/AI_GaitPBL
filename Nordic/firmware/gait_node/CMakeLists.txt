@@ -35,6 +35,6 @@ endif()
 
 # Fake data source for BLE testing without sensors (see Kconfig GAIT_MOCK_DATA)
 target_sources_ifdef(CONFIG_GAIT_MOCK_DATA app PRIVATE
-    src/mock/mock_signal.c
-    src/mock/mock_thread.c
+    src/ble/mock_signal.c
+    src/ble/mock_thread.c
 )

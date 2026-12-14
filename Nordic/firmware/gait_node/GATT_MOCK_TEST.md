@@ -23,8 +23,8 @@ Packet เป็น little-endian, Python decode ด้วย `"<HI6h"`
 | รายการ | ที่ทำ |
 |---|---|
 | ช่อง **Control** (write) และ **Status** (read) | เพิ่มเข้า `src/ble/gait_ble.c` ตรวจความยาว = 1 และค่า 0..2 ไม่ตรงจะตอบ ATT error |
-| **mock signal** (เดิน ก้าวละ 1.1 s) | `src/mock/mock_signal.c` ใช้ type ของโปรเจกต์ (`imu_sample`, `plantar_sample`) |
-| **mock thread** | `src/mock/mock_thread.c` ส่ง plantar ผ่าน `data_queue` → `ble_thread` เหมือนข้อมูลจริง ส่วน IMU ส่งตรงเข้า `gait_ble` |
+| **mock signal** (เดิน ก้าวละ 1.1 s) | `src/ble/mock_signal.c` ใช้ type ของโปรเจกต์ (`imu_sample`, `plantar_sample`) |
+| **mock thread** | `src/ble/mock_thread.c` ส่ง plantar ผ่าน `data_queue` → `ble_thread` เหมือนข้อมูลจริง ส่วน IMU ส่งตรงเข้า `gait_ble` |
 | buffer ส่ง BLE | เพิ่มใน `prj.conf` |
 | **ไม่เอา** packet 16 byte ของ demo | คง 18 byte ที่มี **seq** (ฝั่งรับใช้ตรวจแพ็กเก็ตหาย) และ UUID เดิมตาม `protocol/BLE_GAIT_PROTOCOL.md` |
 | **ไม่เอา** `main.c` และ service แยกของ demo | ใช้ `gait_ble.c` เดิม (ไม่งั้นมี service ซ้ำสองชุด) |
@@ -39,6 +39,8 @@ Packet เป็น little-endian, Python decode ด้วย `"<HI6h"`
 CONFIG_GAIT_MOCK_DATA=y   # ข้อมูลปลอม ไม่อ่านเซนเซอร์ (ใช้ทดสอบ BLE)
 CONFIG_GAIT_MOCK_DATA=n   # ข้อมูลจริงจาก BMI270 + ADS7128
 ```
+
+ค่าปัจจุบันใน `prj.conf` คือ `n` (ส่ง IMU จริงทาง BLE จาก `imu_thread.c`) — จะทดสอบด้วยข้อมูลจำลองต้องเปลี่ยนเป็น `y` แล้ว build ใหม่
 
 เปิด mock แล้ว `main.c` จะข้าม `imu_init()` / `fsr402_init()` / thread เซนเซอร์จริง
 และเริ่ม mock thread แทน (100 Hz ตาม `system_config.h`) — **ปิดก่อนวัดจริงเสมอ**

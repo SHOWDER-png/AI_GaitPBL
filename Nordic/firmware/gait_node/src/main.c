@@ -30,7 +30,7 @@
 #include "ble/ble_thread.h"
 #endif
 #ifdef CONFIG_GAIT_MOCK_DATA
-#include "mock/mock_thread.h"
+#include "ble/mock_thread.h"
 #endif
 
 int main(void)

@@ -1,4 +1,4 @@
-#include "mock/mock_signal.h"
+#include "ble/mock_signal.h"
 
 #define STRIDE_MS 1100 /* one gait cycle */
 

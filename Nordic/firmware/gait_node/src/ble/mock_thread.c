@@ -4,8 +4,8 @@
 
 #include "ble/gait_ble.h"
 #include "data/data_queue.h"
-#include "mock/mock_signal.h"
-#include "mock/mock_thread.h"
+#include "ble/mock_signal.h"
+#include "ble/mock_thread.h"
 #include "system/system_config.h"
 
 static K_THREAD_STACK_DEFINE(mock_stack, FSR_STACK_SIZE);
