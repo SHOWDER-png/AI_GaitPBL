@@ -105,12 +105,12 @@ class CameraToReceiverSmoke(unittest.TestCase):
     """Real camera-side producer output must satisfy the contract the receiver will enforce."""
 
     def test_lower_body_producer_output_is_valid(self):
-        inference = ROOT / "Camera/results/scrum371-run-20261006/offline-inference.jsonl"
-        manifest = ROOT / "Camera/fixtures/manifest.csv"
+        inference = ROOT / "nxp-edge/vision/results/scrum371-run-20261006/offline-inference.jsonl"
+        manifest = ROOT / "nxp-edge/vision/fixtures/manifest.csv"
         if not inference.exists() or not manifest.exists():
             self.skipTest("offline inference results not present on this machine")
         with tempfile.TemporaryDirectory() as folder:
-            result = run(ROOT / "Camera/tools/lower_body_records.py", "--input", inference,
+            result = run(ROOT / "nxp-edge/vision/tools/lower_body_records.py", "--input", inference,
                          "--manifest", manifest, "--output-dir", folder)
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             produced = list(Path(folder).glob("lower-body-records-*.jsonl"))
@@ -125,7 +125,7 @@ class CameraToReceiverSmoke(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             empty = Path(folder) / "empty.jsonl"
             empty.write_text("", encoding="utf-8")
-            result = run(ROOT / "Camera/tools/lower_body_records.py", "--input", empty,
+            result = run(ROOT / "nxp-edge/vision/tools/lower_body_records.py", "--input", empty,
                          "--output-dir", Path(folder) / "out")
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("no JSON records", result.stderr + result.stdout)
@@ -133,7 +133,7 @@ class CameraToReceiverSmoke(unittest.TestCase):
 
 class ImuSmoke(unittest.TestCase):
     def test_real_thingy_captures_are_valid(self):
-        files = sorted((ROOT / "Nordic/firmware/experiments/imu_bmi270_c29/data").glob("*.csv"))
+        files = sorted((ROOT / "nordic-node/firmware/experiments/imu_bmi270_c29/data").glob("*.csv"))
         self.assertGreaterEqual(len(files), 1)
         for path in files:
             with self.subTest(capture=path.name):

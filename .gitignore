@@ -11,7 +11,7 @@ posture_detection
 *.csv
 validation_report.txt
 
-Camera/captures/
+nxp-edge/vision/captures/
 
 .vscode/
 .idea/
@@ -21,7 +21,12 @@ Camera/captures/
 *.exe
 
 # Recorded Nordic sensor data is kept on purpose
-!Nordic/**/data/*.csv
+!nordic-node/**/data/*.csv
 
-# Downloaded ONNX Runtime (Camera/scripts/fetch_onnxruntime.sh)
-Camera/third_party/
+# Downloaded ONNX Runtime (nxp-edge/vision/scripts/fetch_onnxruntime.sh)
+nxp-edge/vision/third_party/
+
+# OS / Python caches
+.DS_Store
+__pycache__/
+*.pyc

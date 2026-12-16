@@ -18,12 +18,12 @@ the same change, and get the consumer's owner to approve.
 
 | # | Interface | Producer to consumer | Format and version | Time base | Source of truth | Owner |
 |---|---|---|---|---|---|---|
-| I1 | Camera capture log | `camera_capture` to offline tools | CSV `frames.csv`, 9 columns, unversioned | `elapsed_monotonic_ms` (steady clock) + `utc_timestamp` | `Camera/src/camera_capture.cpp` | Natthanon |
-| I2 | Fixture manifest | capture to offline inference | CSV `manifest.csv`, 10 columns incl. SHA-256 | as I1 | `Camera/fixtures/manifest.csv` | Natthanon |
-| I3 | Lower-body record | camera pipeline to receiver / analysis | JSON Lines, `schema_version = lower-body-record.v1` | `source.elapsed_monotonic_ms`, `source.timestamp_utc` | `Camera/tools/lower_body_records.py` | Natthanon |
-| I4 | Gait metrics log | `posture_detection` to analysis | CSV `gait_data.csv`, 12 columns, unversioned; `-1` = not visible | `ts_ms` since program start | `Camera/src/main.cpp` | Natthanon |
-| I5 | IMU stream export | Thingy:53 (BMI270) to host | CSV, 7 columns; m/s^2 and rad/s; target 100 Hz; accel +/-2 g, gyro +/-500 dps | `t_ms` (see gap G6) | `Nordic/firmware/experiments/imu_bmi270_c29/imu_config.yaml` | Kaan |
-| I6 | Camera ML training export | `export_ml_dataset.py` to Phase 3 training | CSV, 20 columns, `schema_version = camera-gait-ml.v1` in the `.meta.json` sidecar; empty cell = not measured | `t_ms` = I4 `ts_ms`, per session | `Camera/tools/export_ml_dataset.py`, `Camera/ML_EXPORT.md` | Natthanon |
+| I1 | Camera capture log | `camera_capture` to offline tools | CSV `frames.csv`, 9 columns, unversioned | `elapsed_monotonic_ms` (steady clock) + `utc_timestamp` | `nxp-edge/vision/src/camera_capture.cpp` | Natthanon |
+| I2 | Fixture manifest | capture to offline inference | CSV `manifest.csv`, 10 columns incl. SHA-256 | as I1 | `nxp-edge/vision/fixtures/manifest.csv` | Natthanon |
+| I3 | Lower-body record | camera pipeline to receiver / analysis | JSON Lines, `schema_version = lower-body-record.v1` | `source.elapsed_monotonic_ms`, `source.timestamp_utc` | `nxp-edge/vision/tools/lower_body_records.py` | Natthanon |
+| I4 | Gait metrics log | `posture_detection` to analysis | CSV `gait_data.csv`, 12 columns, unversioned; `-1` = not visible | `ts_ms` since program start | `nxp-edge/vision/src/main.cpp` | Natthanon |
+| I5 | IMU stream export | Thingy:53 (BMI270) to host | CSV, 7 columns; m/s^2 and rad/s; target 100 Hz; accel +/-2 g, gyro +/-500 dps | `t_ms` (see gap G6) | `nordic-node/firmware/experiments/imu_bmi270_c29/imu_config.yaml` | Kaan |
+| I6 | Camera ML training export | `export_ml_dataset.py` to Phase 3 training | CSV, 20 columns, `schema_version = camera-gait-ml.v1` in the `.meta.json` sidecar; empty cell = not measured | `t_ms` = I4 `ts_ms`, per session | `nxp-edge/vision/tools/export_ml_dataset.py`, `nxp-edge/vision/ML_EXPORT.md` | Natthanon |
 
 Column lists are in `frozen_contracts.json`. Rules enforced by the reference validators
 (`tools/contract_validators.py`): I3 has exactly six points in a fixed order, status in
@@ -55,14 +55,14 @@ a false contract. When an owner defines one, it is added here as a new interface
 | macOS dev machine | macOS 15.7.4, arm64 (MacBook Air M1) | `sw_vers` |
 | ONNX Runtime (macOS) | 1.28.0 | `offline-inference-summary.json` |
 | OpenCV (macOS) | 5.0.0 | `offline-inference-summary.json` |
-| Pose model | `yolov8n-pose.onnx`, 13,447,319 bytes | `Camera/models/` |
-| FRDM-IMX95 image | NXP i.MX Release Distro 6.18-whinlatter, kernel 6.18.2-1.0.0-gf49f45233f7b | `Camera/board/FRDM_IMX95_BOARD_SETUP.md` |
+| Pose model | `yolov8n-pose.onnx`, 13,447,319 bytes | `nxp-edge/vision/models/` |
+| FRDM-IMX95 image | NXP i.MX Release Distro 6.18-whinlatter, kernel 6.18.2-1.0.0-gf49f45233f7b | `nxp-edge/vision/board/FRDM_IMX95_BOARD_SETUP.md` |
 | libcamera / pipeline | v0.0.0+6489-lf-6.18.2-1.0.0, handler `nxp/neo` | board setup doc |
 | OpenCV on the board | 4.12.0 (Python, GStreamer YES), no C++ headers | `report.json` of SCRUM-191 |
 | GStreamer on the board | 1.26.6 | `report.json` of SCRUM-191 |
 | Thingy:53 firmware | nRF Connect SDK v3.3.4 (Zephyr 4.3.99), BMI270 | `imu_config.yaml` |
 
-**Version mismatch to resolve:** `Camera/CMakeLists.txt` points the Linux build at ONNX Runtime
+**Version mismatch to resolve:** `nxp-edge/vision/CMakeLists.txt` points the Linux build at ONNX Runtime
 1.19.0 (`/root/onnxruntime-linux-aarch64-1.19.0`) while the macOS results use 1.28.0, and OpenCV is
 5.0.0 on the Mac against 4.12.0 on the board. Pick one ONNX Runtime and OpenCV version for the board
 before the NPU/quantization work (SCRUM-193/194) and record it here.

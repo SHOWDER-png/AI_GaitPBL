@@ -16,11 +16,11 @@ below. Only six requirements carry an `AG-SWR-` ID there; the other targets are 
 
 | ID | Scenario | How to run | Expected | Status |
 |---|---|---|---|---|
-| SM-01 | Contracts have not drifted | `python3 -B Integration/tools/check_contracts.py` | `NO DRIFT`, exit 0 | PASS 11 Nov (24 checks, IMU files now under `Nordic/firmware/experiments/imu_bmi270_c29/`) |
+| SM-01 | Contracts have not drifted | `python3 -B Integration/tools/check_contracts.py` | `NO DRIFT`, exit 0 | PASS 11 Nov (24 checks, IMU files now under `nordic-node/firmware/experiments/imu_bmi270_c29/`) |
 | SM-02 | Synthetic fixtures give the recorded verdicts | `python3 -B -m unittest discover -s Integration/tests -v` | 12 tests OK | PASS 11 Nov |
-| SM-03 | Host C++ unit tests | `cd Camera && cmake -S . -B build -DBUILD_TESTING=ON && cmake --build build -j4 && cd build && ctest` | 4 of 4 pass | PASS 11 Nov |
+| SM-03 | Host C++ unit tests | `cd nxp-edge/vision && cmake -S . -B build -DBUILD_TESTING=ON && cmake --build build -j4 && cd build && ctest` | 4 of 4 pass | PASS 11 Nov |
 | SM-04 | Board camera starts, delivers frames, stops cleanly | on the board: `python3 board_camera_check.py --frames 300 --cycles 3` | `"result": "PASS"`, exit 0 | PASS 11 Nov (30.19 fps); re-run MANUAL after any image change |
-| SM-05 | Pose model runs on the fixture frames | `Camera/build/frame_quality_replay` | `REPLAY PASS (5 fixtures)` | PASS 11 Nov |
+| SM-05 | Pose model runs on the fixture frames | `nxp-edge/vision/build/frame_quality_replay` | `REPLAY PASS (5 fixtures)` | PASS 11 Nov |
 | SM-06 | Thingy:53 streams IMU data over USB | flash firmware, open serial 115200 baud | CSV lines `t_ms,ax,...,gz` | MANUAL (Kaan) |
 | SM-07 | FRDM-IMX95 boots to a login prompt on the debug console | power on, open the first serial port | `imx95-15x15-lpddr4x-frdm login:` | PASS 11 Nov |
 
