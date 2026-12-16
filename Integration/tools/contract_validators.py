@@ -33,7 +33,7 @@ FRAMES_COLUMNS = ["frame_index", "phase", "utc_timestamp", "elapsed_monotonic_ms
                   "height", "read_ms", "estimated_drops_since_previous", "image_path"]
 SQUAT_PHASES = {"STANDING", "SEMI_SQUAT", "DEEP_SQUAT"}
 IMU_GAP_WARNING_MS = 100        # about ten missed samples at the 100 Hz target
-# BMI270 range limits from Nordic/firmware/experiments/imu_bmi270_c29/imu_config.yaml (+/-2 g, +/-500 dps), with margin
+# BMI270 range limits from nordic-node/firmware/experiments/imu_bmi270_c29/imu_config.yaml (+/-2 g, +/-500 dps), with margin
 IMU_ACCEL_LIMIT_MPS2 = 2 * 9.80665 * 1.05
 IMU_GYRO_LIMIT_RADS = 500 * math.pi / 180 * 1.05
 
@@ -47,7 +47,7 @@ def _number_or_none(value: Any) -> bool:
 
 
 def validate_lower_body_record(record: Any) -> list[str]:
-    """Contract: lower-body-record.v1 (Camera/tools/lower_body_records.py)."""
+    """Contract: lower-body-record.v1 (nxp-edge/vision/tools/lower_body_records.py)."""
     if not isinstance(record, dict):
         return ["record is not a JSON object"]
     errors: list[str] = []
@@ -200,7 +200,7 @@ def _floats(row: list[str], numeric: list[int], line: int, errors: list[str]) ->
 
 
 def validate_imu_csv(path: Path) -> tuple[list[str], list[str]]:
-    """Contract: Thingy:53 BMI270 export (Nordic/firmware/experiments/imu_bmi270_c29/imu_config.yaml)."""
+    """Contract: Thingy:53 BMI270 export (nordic-node/firmware/experiments/imu_bmi270_c29/imu_config.yaml)."""
     rows, errors = _read_csv(path, IMU_COLUMNS)
     warnings: list[str] = []
     if errors:
@@ -234,7 +234,7 @@ def validate_imu_csv(path: Path) -> tuple[list[str], list[str]]:
 
 
 def validate_gait_csv(path: Path) -> tuple[list[str], list[str]]:
-    """Contract: Camera/gait_data.csv written by main.cpp. -1 means 'not visible/invalid'."""
+    """Contract: nxp-edge/vision/gait_data.csv written by main.cpp. -1 means 'not visible/invalid'."""
     rows, errors = _read_csv(path, GAIT_COLUMNS)
     warnings: list[str] = []
     if errors:
@@ -269,7 +269,7 @@ def validate_gait_csv(path: Path) -> tuple[list[str], list[str]]:
 
 
 def validate_frames_csv(path: Path) -> tuple[list[str], list[str]]:
-    """Contract: capture log written by Camera/src/camera_capture.cpp."""
+    """Contract: capture log written by nxp-edge/vision/src/camera_capture.cpp."""
     rows, errors = _read_csv(path, FRAMES_COLUMNS)
     warnings: list[str] = []
     if errors:

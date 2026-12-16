@@ -54,28 +54,28 @@ def main() -> int:
     ifaces = contract["interfaces"]
 
     compare("gait_csv header (main.cpp)",
-            cpp_csv_header(ROOT / "Camera/src/main.cpp", "csv"), ifaces["gait_csv"]["columns"])
+            cpp_csv_header(ROOT / "nxp-edge/vision/src/main.cpp", "csv"), ifaces["gait_csv"]["columns"])
     compare("gait_csv columns match reference validator", cv.GAIT_COLUMNS,
             ifaces["gait_csv"]["columns"])
     compare("frames_csv header (camera_capture.cpp)",
-            cpp_csv_header(ROOT / "Camera/src/camera_capture.cpp", "metadata"),
+            cpp_csv_header(ROOT / "nxp-edge/vision/src/camera_capture.cpp", "metadata"),
             ifaces["frames_csv"]["columns"])
     compare("frames_csv columns match reference validator", cv.FRAMES_COLUMNS,
             ifaces["frames_csv"]["columns"])
 
-    manifest = ROOT / "Camera/fixtures/manifest.csv"
+    manifest = ROOT / "nxp-edge/vision/fixtures/manifest.csv"
     with manifest.open(encoding="utf-8", newline="") as source:
         compare("fixture manifest header", next(csv.reader(source)),
                 ifaces["fixture_manifest_csv"]["columns"])
 
-    producer = (ROOT / "Camera/tools/lower_body_records.py").read_text(encoding="utf-8")
+    producer = (ROOT / "nxp-edge/vision/tools/lower_body_records.py").read_text(encoding="utf-8")
     match = re.search(r'^SCHEMA_VERSION\s*=\s*"([^"]+)"', producer, re.MULTILINE)
     compare("lower_body schema_version (producer)", match.group(1) if match else None,
             ifaces["lower_body_record"]["schema_version"])
     compare("lower_body schema_version (validator)", cv.LOWER_BODY_SCHEMA,
             ifaces["lower_body_record"]["schema_version"])
 
-    exporter = (ROOT / "Camera/tools/export_ml_dataset.py").read_text(encoding="utf-8")
+    exporter = (ROOT / "nxp-edge/vision/tools/export_ml_dataset.py").read_text(encoding="utf-8")
     match = re.search(r'^SCHEMA_VERSION\s*=\s*"([^"]+)"', exporter, re.MULTILINE)
     compare("camera ML export schema_version", match.group(1) if match else None,
             ifaces["camera_gait_ml_csv"]["schema_version"])
@@ -84,7 +84,7 @@ def main() -> int:
             re.findall(r'\("(\w+)", "\w+"\)', block.group(1)) if block else None,
             ifaces["camera_gait_ml_csv"]["columns"])
 
-    imu = (ROOT / "Nordic/firmware/experiments/imu_bmi270_c29/imu_config.yaml").read_text(encoding="utf-8")
+    imu = (ROOT / "nordic-node/firmware/experiments/imu_bmi270_c29/imu_config.yaml").read_text(encoding="utf-8")
     columns = re.search(r'^csv_columns:\s*"([^"]+)"', imu, re.MULTILINE)
     compare("imu_csv columns (imu_config.yaml)",
             [c.strip() for c in columns.group(1).split(",")] if columns else None,
@@ -98,7 +98,7 @@ def main() -> int:
         found = re.search(rf"^\s*{label}:\s*\n\s*range:\s*\"([^\"]+)\"", imu, re.MULTILINE)
         compare(f"imu {label} range", found.group(1) if found else None, ifaces["imu_csv"][key])
 
-    summary = ROOT / "Camera/results/scrum371-run-20261006/offline-inference-summary.json"
+    summary = ROOT / "nxp-edge/vision/results/scrum371-run-20261006/offline-inference-summary.json"
     if summary.exists():
         data = json.loads(summary.read_text(encoding="utf-8"))
         macos = contract["components"]["macos_dev"]
@@ -115,15 +115,15 @@ def main() -> int:
     else:
         record("SKIP", "pose model size", "model file not present")
 
-    for path in sorted((ROOT / "Nordic/firmware/experiments/imu_bmi270_c29/data").glob("*.csv")):
+    for path in sorted((ROOT / "nordic-node/firmware/experiments/imu_bmi270_c29/data").glob("*.csv")):
         errors, _ = cv.validate_imu_csv(path)
         record("FAIL" if errors else "PASS", f"real IMU capture {path.name}",
                errors[0] if errors else "")
-    for path in sorted((ROOT / "Camera/results").glob("scrum372-run-*/lower-body-records-*.jsonl")):
+    for path in sorted((ROOT / "nxp-edge/vision/results").glob("scrum372-run-*/lower-body-records-*.jsonl")):
         errors, _ = cv.validate_lower_body_file(path)
         record("FAIL" if errors else "PASS", f"real lower-body records {path.name}",
                errors[0] if errors else "")
-    for path in sorted((ROOT / "Camera/captures").glob("*/frames.csv")):
+    for path in sorted((ROOT / "nxp-edge/vision/captures").glob("*/frames.csv")):
         errors, _ = cv.validate_frames_csv(path)
         record("FAIL" if errors else "PASS", f"real capture log {path.parent.name}",
                errors[0] if errors else "")
